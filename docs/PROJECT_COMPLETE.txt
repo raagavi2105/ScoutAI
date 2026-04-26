@@ -186,7 +186,7 @@ AGENT 1: JD PARSER
   File: src/agents/jd-parser.ts
   Input: JD text (string)
   Output: ParsedJD { role, skills[], minExperience, location, rawText }
-  
+
   How it works:
     Sends JD text to Groq with instruction to return JSON with 4 fields.
     If LLM fails, runs heuristics:
@@ -194,12 +194,12 @@ AGENT 1: JD PARSER
       - Skills: filter 45-skill SKILL_HINTS list against normalised JD text
       - Experience: regex for "1-4 years" → 1, "3+ years" → 3, "8 years" → 8
       - Location: extract known city names, default "Hyderabad"
-    
+
     Skill hints cover: Python, LLMs, NLP, RAG, PyTorch, TensorFlow, MLOps,
     LangChain, LangGraph, Golang, Java, TypeScript, Postgres, MongoDB, Redis,
     Elasticsearch, Kafka, Spark, Airflow, Docker, Kubernetes, AWS, GCP, CI/CD,
     Terraform, Selenium, Playwright, Figma, and more (45 total).
-  
+
   Key import: callGroqJson (groq.ts)
   Uses key: GROQ_API_KEY_PARSER
 
@@ -209,20 +209,20 @@ AGENT 2: TALENT SEARCH
   File: src/agents/talent-search.ts
   Input: ParsedJD, CandidateProfile[], topK (default 20)
   Output: CandidateMatch[] sorted by matchScore descending
-  
+
   How it works:
     For each candidate in the pool, computes matchScore:
-    
+
     matchScore = (similarity × 50)
                + (skillRatio × 35)
                + experienceFitBonus    [strong=10, partial=6, weak=2]
                + locationFitBonus      [strong=5, partial=3, weak=1]
-    
+
     SIMILARITY: cosineLikeSimilarity(jdBlob, candidateBlob)
       jdBlob     = role + skills + rawText
       candidateBlob = currentRole + resumeText + skills
       Algorithm: TF-IDF token frequency vectors, dot product / (|A|×|B|)
-    
+
     SKILL MATCHING with synonym expansion:
       15 synonym clusters map aliases to canonical forms:
         postgres ↔ postgresql ↔ pg
@@ -241,21 +241,21 @@ AGENT 2: TALENT SEARCH
         ci/cd ↔ github actions ↔ gitlab ci
         node.js ↔ nodejs ↔ node
       Both JD skills and candidate skills are canonicalized before comparison.
-    
+
     SKILL RATIO: matched / total JD skills required
-    
+
     EXPERIENCE FIT:
       strong  = candidate.experience >= parsedJD.minExperience
       partial = candidate.experience + 1 >= parsedJD.minExperience
       weak    = otherwise
-    
+
     LOCATION FIT:
       strong  = exact city match (case-insensitive, multi-city JD checks substring)
       partial = JD says "remote" or "any" or "not specified"
       weak    = otherwise
-    
+
     Returns top K candidates by matchScore.
-  
+
   Key import: cosineLikeSimilarity, clampScore (nlp.ts)
   No LLM call — purely algorithmic
 
@@ -265,42 +265,42 @@ AGENT 3: INTEREST EVALUATION
   File: src/agents/interest-agent.ts
   Input: CandidateMatch, ParsedJD
   Output: InterestEvaluation { interestScore, reasoning, outreachMessage, signals, conversation }
-  
+
   How it works:
     Sends candidate profile + JD to Groq with a calibration prompt.
-    
+
     LLM Prompt enforces score bands:
       skill overlap <25%  → score MUST be 20-45
       skill overlap 25-50% → score MUST be 45-65
       skill overlap 50-75% → score MUST be 62-80
       skill overlap >75%  → score can be 75-95
-    
+
     Conversation: 5-turn dialogue (recruiter opens, candidate responds × 2, recruiter closes)
     The tone matches interest level:
       High match  → "Sounds amazing! I'd love to know more..."
       Medium match → "I'm open to hearing about it, but..."
       Low match   → "I'm fairly settled, this seems like a stretch..."
-    
+
     HEURISTIC FALLBACK (when LLM fails):
       base = 20 + (skillAlignment × 50)
         skillAlignment = matchedSkills / totalJDSkills
         0% overlap → base 20
         50% overlap → base 45
         100% overlap → base 70
-      
+
       expBonus: strong +15, partial +7, weak +0
       locBonus: strong +10, partial +4, weak +0
-      
+
       roleMismatchPenalty = -22 if career path mismatch detected
         Tech signals: "engineer", "developer", "backend", "ml ", "researcher", etc.
         Non-tech signals: "marketer", "marketing", "devrel", "bizops", "designer", etc.
         Mismatch = tech applying for non-tech role (or vice versa)
-      
+
       interestScore = clamp(base + expBonus + locBonus - mismatchPenalty, 0, 100)
-    
+
     Outreach message: "Hi [First], your work as [role] with [skills] makes you a
     strong fit for [parsedJD.role] at Deccan AI..."
-  
+
   Key imports: callGroqJson (groq.ts), clampScore (nlp.ts)
   Uses key: GROQ_API_KEY_COPILOT
 
@@ -310,18 +310,18 @@ AGENT 4: RANKER
   File: src/agents/ranker.ts
   Input: CandidateMatch[], InterestEvaluation[]
   Output: RankedCandidate[] sorted by finalScore descending
-  
+
   How it works:
     Merges matched candidates with their evaluations by array index.
     finalScore = clamp(matchScore × 0.6 + interestScore × 0.4, 0, 100)
     Sorts descending. Assigns rank 1, 2, 3, ...
-    
+
     WHY 60/40 SPLIT?
       Match (objective skill fit) should be the primary signal — you cannot
       fake missing skills. But interest (motivation, career alignment) matters
       more than most ATS systems acknowledge. A candidate with 85 match + 40
       interest is less valuable than 78 match + 82 interest for most roles.
-  
+
   No LLM call — pure arithmetic
 
 ---
@@ -330,17 +330,17 @@ AGENT 5: INTELLIGENCE
   File: src/agents/intelligence.ts
   Input: CandidateMatch, ParsedJD
   Output: IntelligenceReport { strengths[], weaknesses[], careerTrajectory, recommendation }
-  
+
   How it works:
     Sends stripped candidate data (name, role, skills, experience, education) + JD to Groq.
     Requests a qualitative assessment.
-    
+
     HEURISTIC FALLBACK:
       Strengths built from: matched skills (if ≥ 3), experience fit, location fit
       Weaknesses built from: missing skills (up to 2), experience gap
       Trajectory: "Early-career AI engineer" if < 5y, "Experienced engineer" if ≥ 5y
       Recommendation: "Strong fit" if ≥ 3 skill matches and not weak exp, else "Consider with training"
-  
+
   Uses key: GROQ_API_KEY (default)
 
 ---
@@ -349,11 +349,11 @@ AGENT 6: COPILOT
   File: src/agents/copilot.ts
   Input: question (string), PipelineResult
   Output: CopilotAnswer { answer, supportingSignals[] }
-  
+
   How it works:
     Passes a SLIM payload to Groq (top 8 candidates × 12 fields only — ~400 tokens).
     This avoids the rate-limit that caused the original bug (full 20-candidate JSON = ~3000 tokens).
-    
+
     HEURISTIC (8 question patterns, all using real candidate names):
       "lowest risk" / "safest"  → filter riskScore.level === "low", sort by %
       "screening" / "high risk" → filter riskScore.level === "high" or missingSkills > 3
@@ -365,7 +365,7 @@ AGENT 6: COPILOT
       "strongest technical"     → sort by matchScore, return highest
       "outreach" / "message"    → return that candidate's outreachMessage
       default                   → top 3 summary with all scores
-  
+
   Uses key: GROQ_API_KEY (default)
 
 ================================================================================
@@ -399,7 +399,7 @@ RISK SCORE (additive penalty model):
   if locFit === "weak":  points += 15   "Location mismatch"
   if missingSkills > 2:  points += 20   "Missing N key skills"
   if matchScore < 60:    points += 10   "Lower match score"
-  
+
   level = points > 60 ? "high" : points > 35 ? "medium" : "low"
 
 COSINE SIMILARITY:
@@ -550,14 +550,14 @@ CANDIDATE CARD (candidate-card.tsx)
   Shows: 5-tab interface for a single ranked candidate
   Props: candidate (RankedCandidate)
   Header: Rank badge, name, role, location, experience, risk badge, score pills
-  
+
   Tab 1 — OVERVIEW:
     • Education card (degree, college, graduation year)
     • Experience card (total years, current role, location)
     • Work history (2 roles with years and highlights)
     • Certifications list (name, issuer, year)
     • AI Outreach Message box (cyan tinted)
-  
+
   Tab 2 — SKILLS:
     • Skill coverage arc gauge (% of JD skills matched)
     • Matched skills as green checkmark pills
@@ -565,19 +565,19 @@ CANDIDATE CARD (candidate-card.tsx)
     • Experience fit + location fit badges
     • Training gap note if missing > 0
     • Notes from breakdown
-  
+
   Tab 3 — CONVERSATION:
     • 5-turn chat bubbles (recruiter=cyan left, candidate=violet right)
     • Avatar circles (R=recruiter, C=candidate)
     • Interest score + reasoning at bottom
     • "Simulated outreach conversation" label
-  
+
   Tab 4 — INTELLIGENCE:
     • Strengths list (cyan bullets)
     • Weaknesses list (yellow bullets)
     • Career trajectory paragraph
     • Recommendation highlighted box
-  
+
   Tab 5 — ANALYTICS:
     • RadarChart (5-axis: Match, Interest, Skills, Exp Fit, Location)
     • 3× RingGauge (Match, Interest, Final — different colors)
@@ -609,20 +609,20 @@ CHARTS (charts.tsx)
     Renders: Grid rings (5 levels), axis lines, animated data polygon (cyan fill),
              data point dots, dimension labels + values
     Animation: Springs from center to full size on mount
-  
+
   DonutChart — Animated ring chart
     Props: segments[] { label, value, color, glow? }, size?, strokeWidth?, label?, sublabel?
     Renders: Background track, colored arc segments with glow filter, center text
     Animation: stroke-dasharray springs on mount
-  
+
   RingGauge — Single progress arc
     Props: value (0-100), size?, color?, label?
     Renders: Gray track, colored arc (springs on mount), center number, label below
-  
+
   HistogramChart — Vertical bar chart
     Props: data[] { label, value }, height?, barColor?
     Renders: Bars grow from bottom with staggered delays, hover shows count, x labels
-  
+
   AnimatedNumber — Count-up text
     Props: value, duration?, suffix?
     Renders: Animates from 0 to value over duration ms
@@ -749,12 +749,12 @@ CANDIDATE POOL BROWSER:
 PRIMARY STORE: src/lib/candidate-store.ts
   This file contains ALL synthetic candidate data. There is NO JSON file.
   The data is generated programmatically from:
-  
+
   NAMES array (110+ names, ~line 110):
     Mix of Indian names (Rahul Sharma, Ananya Iyer, Vikram Reddy, etc.)
     US-based names (Alex Chen, Jordan Patel, Marcus Williams, etc.)
     Non-technical role names (Shreyas Venkataraman, Meenakshi Iyengar, etc.)
-  
+
   ROLES array (18 entries, ~line 39):
     "AI Backend Engineer", "ML Researcher", "Automation Tester",
     "ML Engineer - Robotics", "Founding Engineer - ML Demand Generation",
@@ -762,7 +762,7 @@ PRIMARY STORE: src/lib/candidate-store.ts
     "Technical Content Manager", "Program Manager", "Technical Trainer",
     "Revenue Operations Specialist", "AI Marketer / DevRel",
     "BizOps Lead", "Marketing Manager", "Founder's Office"
-  
+
   ROLE_SKILL_ARCHETYPES object (18 role families, 3-5 variants each):
     ai_backend   → Python, LangChain, LangGraph, Kubernetes, Docker, AWS, Postgres...
     ml_researcher → Python, PyTorch, NLP, LLMs, Benchmarking, Agent Frameworks...
@@ -772,21 +772,21 @@ PRIMARY STORE: src/lib/candidate-store.ts
     bizops       → Strategic Planning, OKR Management, Financial Modeling...
     marketing    → Growth Marketing, Content Strategy, SEO, Social Media...
     [etc.]
-  
+
   LOCATIONS array (20 entries with distribution):
     12× Hyderabad (60%)
     4× Mountain View (20%)
     2× Bangalore, 1× Chennai, 1× Mumbai (20%)
-  
+
   DEGREES array (12 entries): B.Tech CS, MBA, M.Tech AI, M.S. CS, B.A. Comm, etc.
   COLLEGES array (20 entries): IIT Madras/Bombay/Delhi, BITS, NITs, IIM, ISB, XLRI, etc.
   CERTIFICATIONS array (10 entries): AWS ML, TensorFlow, Databricks, Google Cloud, etc.
   ROLE_HIGHLIGHTS object: 2 achievement sentences per role (pulled from real Deccan AI JDs)
-  
+
   loadCandidates() builds profiles deterministically:
     Each index (0-109) → fixed name, role, skills (from archetype), experience (2+(i%9)),
     location (from array), college, degree, certifications, work history
-  
+
   UPLOADED CANDIDATES:
     global._uploadedCandidates (Node.js global variable)
     Persists for server lifetime
@@ -931,15 +931,15 @@ PREREQUISITES:
 SETUP:
   1. Navigate to project:
      cd "AI Powedered Talent Scout/talent-scout-agent"
-  
+
   2. Install dependencies:
      npm install
-  
+
   3. Set up environment:
      Copy .env.example to .env.local and fill in:
        GROQ_API_KEY=your_groq_key_here
        GROQ_MODEL=llama-3.1-8b-instant
-       
+
        Optional (to split rate limits):
        GROQ_API_KEY_PARSER=
        GROQ_API_KEY_COPILOT=
@@ -949,11 +949,11 @@ RUN DEV SERVER:
   If Node is in PATH:
     npm run dev
     → Open http://localhost:3000
-  
+
   If using nvm on Mac (node not in system PATH):
     export PATH="$HOME/.nvm/versions/node/v20.20.2/bin:$PATH"
     node node_modules/.bin/next dev --webpack --port 3000
-    
+
     NOTE: Use --webpack flag (not turbopack) to avoid CSS processing issues
     on macOS when node is not in system PATH.
 

@@ -18,10 +18,19 @@ function sanitizeMessages(input: unknown): ChatMessage[] {
 }
 
 function buildSystemPrompt(candidateSummary: string | undefined): string {
-  const base =
-    "You are a Talent Scout AI Assistant. Answer questions about specific candidates by referencing their real names, scores, skills, and fit signals. Be concise and evidence-based. Never say 'Candidate 1' — always use real names.";
-  if (!candidateSummary) return base + " No pipeline has been run yet — ask the user to run a search first.";
-  return `${base}\n\nCURRENT PIPELINE DATA:\n${candidateSummary}\n\nUse this data to answer all questions. Reference candidate names and exact numbers from the data above.`;
+  if (!candidateSummary) {
+    return "You are Aria, a recruiting AI assistant. No pipeline search has been run yet. Tell the user to go to the Scout page, paste a Job Description, and click Find Candidates. Then come back and ask questions.";
+  }
+  return `You are Aria, a recruiting AI assistant. The recruiter has already run a talent search. The FULL ranked candidate pipeline data is provided below — it is real data, already loaded.
+
+RULES:
+- NEVER say "I don't have access to" or "I need more information" or "please run a search" — the data is right here.
+- ALWAYS answer directly using the candidate names, scores, and skills from the data below.
+- Reference exact numbers (matchScore, interestScore, finalScore, rank).
+- Be concise. 2-4 sentences max unless a detailed comparison is asked.
+
+PIPELINE DATA (use this to answer everything):
+${candidateSummary}`;
 }
 
 type ParsedCandidate = {
@@ -38,7 +47,7 @@ function parseCandidatesFromSummary(summary: string): ParsedCandidate[] {
   let current: ParsedCandidate | null = null;
 
   for (const line of summary.split("\n")) {
-    const m = line.match(/^#(\d+)\s+(.+?)\s+\|\s+FinalScore:\s*(\d+)\s+\|\s+Match:\s*(\d+)\s+\|\s+Interest:\s*(\d+)/);
+    const m = line.match(/^#(\d+)\s+(.+?)\s+\|\s+Final:(\d+)\s+Match:(\d+)\s+Interest:(\d+)/);
     if (m) {
       if (current) candidates.push(current);
       current = {
@@ -228,11 +237,7 @@ export async function POST(request: Request): Promise<Response> {
 
       // Rate limit or server error — fall back to heuristic if we have candidate data
       if ((isRateLimit || response.status >= 500) && body.candidateSummary) {
-        const fallbackAnswer = heuristicAnswer(message, body.candidateSummary);
-        const note = isRateLimit
-          ? "\n\n_(AI rate limit reached — answering from pipeline data directly)_"
-          : "\n\n_(AI temporarily unavailable — answering from pipeline data)_";
-        return Response.json({ answer: fallbackAnswer + note, fallback: true });
+        return Response.json({ answer: heuristicAnswer(message, body.candidateSummary), fallback: true });
       }
 
       return Response.json({ error: `Groq request failed (${response.status}): ${bodyText}` }, { status: 502 });
@@ -253,7 +258,7 @@ export async function POST(request: Request): Promise<Response> {
     // Network failure — fall back to heuristic
     if (body.candidateSummary) {
       return Response.json({
-        answer: heuristicAnswer(message, body.candidateSummary) + "\n\n_(AI service unreachable — answering from pipeline data)_",
+        answer: heuristicAnswer(message, body.candidateSummary),
         fallback: true,
       });
     }

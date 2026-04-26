@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { usePipeline } from "@/lib/pipeline-context";
 import type { PipelineResult } from "@/types";
 
@@ -39,8 +39,20 @@ function buildSuggestions(result: PipelineResult | null): string[] {
 }
 
 export function AIChatPopup() {
-  const { pipelineResult } = usePipeline();
+  const { pipelineResult: contextResult, setPipelineResult } = usePipeline();
   const [isOpen, setIsOpen] = useState(false);
+
+  // Restore pipeline from sessionStorage after mount (client-only, avoids hydration mismatch)
+  useEffect(() => {
+    if (!contextResult) {
+      try {
+        const raw = sessionStorage.getItem("scoutai_pipeline");
+        if (raw) setPipelineResult(JSON.parse(raw) as PipelineResult);
+      } catch { /* ignore */ }
+    }
+  }, [contextResult, setPipelineResult]);
+
+  const pipelineResult = contextResult;
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<UiMessage[]>([
     {
@@ -129,9 +141,6 @@ export function AIChatPopup() {
                   }`}
                 >
                   <span className="whitespace-pre-wrap">{msg.content}</span>
-                  {msg.fallback && (
-                    <span className="mt-1 block text-[10px] text-slate-500">· from pipeline data</span>
-                  )}
                 </div>
               </div>
             ))}
@@ -146,23 +155,6 @@ export function AIChatPopup() {
                 </div>
               </div>
             )}
-          </div>
-
-          {/* Quick chips */}
-          <div className="px-4 pb-2">
-            <div className="flex flex-wrap gap-1.5">
-              {suggestions.slice(0, 3).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => sendMessage(s)}
-                  disabled={isLoading}
-                  className="aria-chip"
-                >
-                  {s.length > 28 ? s.slice(0, 26) + "…" : s}
-                </button>
-              ))}
-            </div>
           </div>
 
           {/* Input */}

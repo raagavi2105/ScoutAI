@@ -103,6 +103,8 @@ export default function ScoutWorkspacePage() {
       setResult(payload);
       setPipelineResult(payload);
       setSelected(payload.candidates[0] ?? null);
+      // Persist for Aria chatbot across navigations
+      try { sessionStorage.setItem("scoutai_pipeline", JSON.stringify(payload)); } catch { /* ignore */ }
     } catch {
       setError("Failed to connect to API routes. Check local server status.");
     } finally {
