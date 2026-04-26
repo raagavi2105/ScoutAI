@@ -52,7 +52,7 @@ Recruiters can add candidates to the talent pool by pasting resume text. Groq LL
 
 ```bash
 git clone https://github.com/raagavi2105/ScoutAI.git
-cd ScoutAI/talent-scout-agent
+cd talent-scout-agent
 npm install
 ```
 
