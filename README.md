@@ -1,5 +1,7 @@
 # ScoutAI — AI-Powered Talent Scouting & Engagement Agent
 
+**Live Demo:** [scout-ai-black.vercel.app](https://scout-ai-black.vercel.app/)
+
 ScoutAI automates the full recruiting loop. A recruiter pastes a Job Description and the system discovers matching candidates, evaluates their genuine interest through a simulated outreach conversation, and delivers a ranked shortlist — scored on two dimensions: **Match Score** and **Interest Score** — ready to act on immediately.
 
 No manual profile review. No cold outreach guesswork. Every result is explainable.
