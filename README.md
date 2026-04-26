@@ -23,6 +23,40 @@ The system runs a 6-agent sequential pipeline. Each agent has a single responsib
 
 ---
 
+## Application Screenshots
+
+**Home Page**
+
+![Home Page](docs/screenshots/home-[age.png)
+
+**Ranked Shortlist**
+
+![Ranked Shortlist](docs/screenshots/ranks-shortlist.png)
+
+**Skills & Analytics**
+
+![Skills Analytics](docs/screenshots/skills%20analytics.png)
+
+**Candidates Pool**
+
+![Candidates](docs/screenshots/candidates.png)
+
+**Chatbot — Aria**
+
+![Chatbot](docs/screenshots/chatbot.png)
+
+**Insights Dashboard**
+
+![Insights](docs/screenshots/insights.png)
+
+**API Key Configuration**
+
+![API Key 1](docs/screenshots/api%20key-1.png)
+
+![API Key 2](docs/screenshots/api%20key%202.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
