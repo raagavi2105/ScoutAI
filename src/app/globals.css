@@ -1,26 +1,485 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+   --background: #0b0f19;
+  --background-secondary: #0f172a;
+  --foreground: #ffffff;
+  --foreground-secondary: #9ca3af;
+  --accent: #00d4ff;
+  --accent-soft: #1ee3cf;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--background-secondary);
+  --color-muted: var(--foreground-secondary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background:
+    radial-gradient(circle at 18% 22%, rgb(0 212 255 / 18%), transparent 42%),
+    radial-gradient(circle at 84% 68%, rgb(30 227 207 / 14%), transparent 48%),
+    linear-gradient(180deg, #0b0f19 0%, #070b14 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: -10rem;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgb(0 212 255 / 12%), transparent 38%),
+    radial-gradient(circle at 72% 62%, rgb(30 227 207 / 10%), transparent 45%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 22% 35%, rgb(0 212 255 / 10%), transparent 38%),
+    radial-gradient(circle at 75% 62%, rgb(30 227 207 / 9%), transparent 40%);
+  animation: mesh-drift 16s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Panels ────────────────────────────────────────────────── */
+.glass-panel {
+  background: linear-gradient(180deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 3%));
+  border: 1px solid rgb(255 255 255 / 16%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 30%);
+}
+
+.surface-panel {
+  background: linear-gradient(180deg, rgb(15 23 42 / 70%), rgb(10 15 28 / 60%));
+  border: 1px solid rgb(255 255 255 / 12%);
+  backdrop-filter: blur(8px);
+}
+
+/* ── Glows & neon ──────────────────────────────────────────── */
+.neon-outline {
+  box-shadow: 0 0 0 1px rgb(0 212 255 / 18%), 0 0 28px rgb(0 212 255 / 20%);
+}
+
+.neon-strong {
+  box-shadow: 0 0 0 1px rgb(0 212 255 / 35%), 0 0 40px rgb(0 212 255 / 30%), 0 0 80px rgb(0 212 255 / 12%);
+}
+
+/* ── Hover lifts ───────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  border-color: rgb(103 232 249 / 60%);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 40%);
+}
+
+.micro-bounce {
+  transition: transform 0.22s ease;
+}
+
+.micro-bounce:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* ── Gradient text ─────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(120deg, #00d4ff 0%, #1ee3cf 50%, #7dd3fc 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* ── Section reveals ───────────────────────────────────────── */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: section-reveal 0.8s ease forwards;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+.fade-up {
+  animation: fade-up 0.7s ease forwards;
+}
+
+/* ── Staggered row entries ─────────────────────────────────── */
+.stagger-row {
+  opacity: 0;
+  animation: stagger-row-in 0.4s ease forwards;
+  animation-delay: var(--row-delay, 0s);
+}
+
+/* ── Score bars ────────────────────────────────────────────── */
+.score-bar-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 8%);
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: score-fill 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: var(--bar-delay, 0.1s);
+}
+
+/* ── Floating orbs ─────────────────────────────────────────── */
+.floating-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(0.5px);
+  animation: float-y 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.floating-orb--one {
+  height: 12rem;
+  width: 12rem;
+  background: radial-gradient(circle at 30% 30%, rgb(0 212 255 / 35%), rgb(0 212 255 / 8%));
+  top: -3rem;
+  right: 12%;
+}
+
+.floating-orb--two {
+  height: 9rem;
+  width: 9rem;
+  background: radial-gradient(circle at 30% 30%, rgb(30 227 207 / 30%), rgb(30 227 207 / 6%));
+  left: 8%;
+  bottom: -2rem;
+  animation-delay: -2.2s;
+}
+
+/* ── Shimmer border ────────────────────────────────────────── */
+.shimmer-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgb(255 255 255 / 8%), rgb(0 212 255 / 45%), rgb(255 255 255 / 8%));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: shimmer 5s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Scan line ─────────────────────────────────────────────── */
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgb(0 212 255 / 6%), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Pulse ring ────────────────────────────────────────────── */
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ── Pipeline step ─────────────────────────────────────────── */
+.pipeline-step-active {
+  animation: step-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Rank badges ───────────────────────────────────────────── */
+.rank-gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 0 18px rgb(251 191 36 / 55%);
+  color: #1a0a00;
+}
+
+.rank-silver {
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  box-shadow: 0 0 14px rgb(148 163 184 / 40%);
+  color: #0f172a;
+}
+
+.rank-bronze {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  box-shadow: 0 0 14px rgb(180 130 60 / 40%);
+  color: #fff;
+}
+
+/* ── Chip buttons ──────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 5%);
+  font-size: 0.75rem;
+  color: rgb(203 213 225);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: rgb(103 232 249 / 60%);
+  background: rgb(0 212 255 / 10%);
+  color: #e0f7ff;
+  transform: translateY(-1px);
+}
+
+.chip-active {
+  border-color: rgb(34 211 238 / 60%);
+  background: rgb(0 212 255 / 15%);
+  color: #a5f3fc;
+}
+
+/* ── Copilot answer card ───────────────────────────────────── */
+.copilot-answer {
+  animation: fade-up 0.4s ease forwards;
+}
+
+/* ── Chatbot (legacy) ──────────────────────────────────────── */
+.chatbot-panel { animation: fade-up 0.3s ease forwards; }
+.chatbot-header { background: linear-gradient(180deg, rgb(255 255 255 / 6%), rgb(255 255 255 / 2%)); }
+.chatbot-launch { box-shadow: 0 0 0 1px rgb(34 211 238 / 28%), 0 0 28px rgb(34 211 238 / 24%); }
+
+/* ── Aria chatbot — mature minimal design ──────────────────── */
+.aria-panel {
+  background: #0d1117;
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 24px 72px rgb(0 0 0 / 65%), 0 0 0 1px rgb(255 255 255 / 5%);
+  animation: fade-up 0.22s ease forwards;
+}
+.aria-header {
+  background: #0d1117;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+}
+.aria-avatar {
+  background: linear-gradient(135deg, #1a2540, #0f1929);
+  border: 1px solid rgb(0 212 255 / 25%);
+  color: #67e8f9;
+  font-size: 11px;
+  font-weight: 700;
+}
+.aria-badge {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(148 163 184);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.aria-msg-user {
+  background: rgb(0 212 255 / 10%);
+  border: 1px solid rgb(0 212 255 / 16%);
+  color: #e0f7ff;
+  border-radius: 12px;
+  border-bottom-right-radius: 3px;
+}
+.aria-msg-ai {
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  color: #d1d5db;
+  border-radius: 12px;
+  border-bottom-left-radius: 3px;
+}
+.aria-chip {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 3%);
+  color: #94a3b8;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.aria-chip:hover {
+  background: rgb(0 212 255 / 8%);
+  border-color: rgb(0 212 255 / 25%);
+  color: #e0f7ff;
+}
+.aria-chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.aria-input-row { border-top: 1px solid rgb(255 255 255 / 6%); padding-top: 10px; }
+.aria-textarea {
+  width: 100%;
+  resize: none;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #d1d5db;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+  max-height: 80px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+.aria-textarea:focus { border-color: rgb(0 212 255 / 28%); }
+.aria-textarea::placeholder { color: #374151; }
+.aria-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #00d4ff;
+  color: #050c18;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.aria-send-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+.aria-send-btn:not(:disabled):hover { transform: translateY(-1px); }
+.aria-launch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0d1117;
+  border: 1px solid rgb(255 255 255 / 12%);
+  color: #6b7280;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 55%);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.aria-launch:hover {
+  border-color: rgb(0 212 255 / 28%);
+  color: #d1d5db;
+}
+.aria-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #00d4ff;
+  color: #050c18;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #0d1117;
+}
+.aria-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4b5563;
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+.hero-title {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes mesh-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2%, -1.5%, 0) scale(1.04); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-55%); }
+  100% { transform: translateX(55%); }
+}
+
+@keyframes scan {
+  to { left: 150%; }
+}
+
+@keyframes section-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stagger-row-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes score-fill {
+  to { transform: scaleX(1); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+@keyframes pulse-ring {
+  0%  { box-shadow: 0 0 0 0 rgb(0 212 255 / 45%); }
+  70% { box-shadow: 0 0 0 10px rgb(0 212 255 / 0%); }
+  100%{ box-shadow: 0 0 0 0 rgb(0 212 255 / 0%); }
+}
+
+@keyframes step-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(0 212 255 / 50%), 0 0 12px rgb(0 212 255 / 30%); }
+  50%       { box-shadow: 0 0 0 8px rgb(0 212 255 / 0%), 0 0 24px rgb(0 212 255 / 50%); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }

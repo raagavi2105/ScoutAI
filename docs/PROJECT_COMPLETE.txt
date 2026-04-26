@@ -1,0 +1,1081 @@
+================================================================================
+  SCOUTAI — COMPLETE PROJECT REFERENCE
+  AI-Powered Talent Scouting & Engagement Agent
+  Built for Deccan AI Hackathon — April 2026
+================================================================================
+
+TABLE OF CONTENTS
+-----------------
+ 1. What This Product Does
+ 2. Why It Was Built This Way
+ 3. Full Tech Stack — Every Library, Why It Was Chosen
+ 4. AI & Models Used
+ 5. The 6 Agents — What They Do, How They Work
+ 6. Scoring Algorithms (exact formulas)
+ 7. Every File — Path, Purpose, Exports, Connections
+ 8. Every Component — What It Shows, What It Receives
+ 9. API Routes — All Endpoints
+10. Data Flow (Request Lifecycle)
+11. Where the Candidate Data Lives
+12. How Components Are Connected
+13. Sample Website Flow (User Walkthrough)
+14. How to Run the Project
+15. What Makes This Novel / Unique
+16. Trade-offs and Design Decisions
+17. Environment Variables
+
+================================================================================
+1. WHAT THIS PRODUCT DOES
+================================================================================
+
+ScoutAI takes a Job Description (JD) as text input and outputs a ranked shortlist
+of candidates scored on two dimensions:
+
+  MATCH SCORE    — How well the candidate's skills, experience, and location fit
+                   the JD requirements (objective, based on text analysis)
+
+  INTEREST SCORE — How likely the candidate is to genuinely engage with this
+                   opportunity (predictive, based on career alignment and fit)
+
+  FINAL SCORE    — Weighted combination: 60% Match + 40% Interest
+
+Beyond scoring, each candidate gets:
+  • A 5-turn simulated recruiter↔candidate conversation
+  • A personalized outreach message the recruiter can send directly
+  • An intelligence report (strengths, weaknesses, career trajectory)
+  • A risk score (low / medium / high) with contributing factors
+  • A radar chart showing fit across 5 dimensions
+  • A skill gap breakdown (matched skills vs missing skills)
+
+The system also has:
+  • A Recruiter Copilot — ask questions like "Why is Rahul ranked #1?" or
+    "Who has the lowest hiring risk?" and get evidence-based answers
+  • Aria — a floating AI chatbot with full candidate context
+  • Insights page — analytics dashboard over the talent pool
+  • Upload CV — paste resume text to add a candidate to the pool
+
+================================================================================
+2. WHY IT WAS BUILT THIS WAY
+================================================================================
+
+TECH CHOICES RATIONALE:
+
+Next.js 16 (App Router):
+  WHY: Server and client in one repo. API routes run as serverless functions —
+  no separate backend needed. App Router enables per-page server/client
+  rendering decisions. Single Vercel deployment.
+  WHY NOT ALTERNATIVES: Express.js would need a separate server and deploy.
+  FastAPI (Python) would split the stack. Django/Rails are too heavy for a demo.
+
+TypeScript (strict):
+  WHY: End-to-end type safety. The same types (ParsedJD, RankedCandidate, etc.)
+  are used in agents, API routes, and UI components. Prevents mismatches when
+  data flows from LLM → agent → API → UI.
+  WHY NOT JavaScript: Too easy to have silent type bugs across the pipeline.
+
+Groq API (llama-3.1-8b-instant):
+  WHY: Fastest LLM inference available (~250 tokens/sec). Free tier is enough
+  for a demo. The model is strong enough for structured JSON extraction.
+  WHY NOT OpenAI GPT-4: Slower inference, costs money, no meaningful quality
+  improvement for structured extraction tasks.
+  WHY NOT Claude: Also good, but Groq's speed advantage is significant for
+  parallel evaluation of 20 candidates.
+  WHY NOT local model (Ollama): Requires GPU hardware, too slow for demo.
+
+Tailwind CSS v4:
+  WHY: Utility-first CSS means zero context-switching between JS and CSS files.
+  V4 brings CSS-native design tokens (@theme inline). Faster than any CSS-in-JS.
+  WHY NOT styled-components / emotion: Runtime overhead, harder to customise.
+  WHY NOT plain CSS: No scalability, naming conflicts.
+
+Custom SVG Charts (no Recharts/Chart.js):
+  WHY: Zero bundle cost. Full control over animation. The RadarChart, DonutChart,
+  RingGauge, HistogramChart are all < 100 lines of SVG + CSS each.
+  WHY NOT Recharts: Adds ~100KB to bundle. Harder to match custom dark theme.
+  WHY NOT D3: Too low-level for simple charts, large API surface.
+
+React Context (PipelineContext):
+  WHY: The pipeline result (from the /scout page) needs to be accessible in the
+  Aria chatbot which lives in the root layout. Context is the minimal solution.
+  WHY NOT Redux/Zustand: Overkill for a single shared state value.
+  WHY NOT localStorage: Server-side rendering would break; sync issues.
+
+In-memory candidate store (global._uploadedCandidates):
+  WHY: Zero infrastructure. Works for a hackathon demo session. No database
+  to set up or configure.
+  WHY NOT PostgreSQL/SQLite: Needs schema, migrations, connection setup.
+  WHY NOT Redis: Needs a running Redis instance.
+  LIMITATION: Resets on server restart.
+
+================================================================================
+3. FULL TECH STACK
+================================================================================
+
+RUNTIME & FRAMEWORK
+  Next.js 16.2.4       — Full-stack React framework with App Router
+  React 19.2.4         — UI library with concurrent rendering
+  Node.js 20           — JavaScript runtime (via nvm)
+  TypeScript 5         — Typed JavaScript
+
+STYLING
+  Tailwind CSS v4      — Utility-first CSS
+  @tailwindcss/postcss — PostCSS plugin for Tailwind v4
+  Geist Sans / Mono    — Font (via next/font/google)
+  Custom CSS classes   — glass-panel, neon-outline, score-bar, aria-panel, etc.
+
+AI / LLM
+  Groq API             — LLM inference (via native fetch, not SDK)
+  llama-3.1-8b-instant — Default model (fast, good structured output)
+  json_object mode     — Forces valid JSON from LLM responses
+
+PDF / OCR
+  pdf-parse            — Extract text from PDF files
+  tesseract.js         — OCR for image files (PNG/JPG)
+
+BUILD & DEPLOY
+  Vercel               — Zero-config Next.js hosting
+  ESLint               — Code linting (eslint-config-next)
+
+NO DATABASE
+  All data in-memory   — Synthetic candidates hardcoded, uploads in global var
+
+================================================================================
+4. AI & MODELS USED
+================================================================================
+
+MODEL: llama-3.1-8b-instant (Groq)
+  Provider: Groq (api.groq.com)
+  Endpoint: https://api.groq.com/openai/v1/chat/completions
+  Mode: json_object (for structured extraction) or text
+  Temperature: 0.2 for JSON, 0.35 for text
+  Rate limit: 6,000 tokens/minute (free tier)
+
+HOW GROQ IS CALLED:
+  File: src/lib/groq.ts
+  Two functions:
+    callGroqJson<T>()  — Returns parsed JSON or null (graceful failure)
+    callGroqTextStrict() — Returns text or throws
+
+  Named API key routing (to split rate limits):
+    GROQ_API_KEY_PARSER  → JD parsing + resume text extraction
+    GROQ_API_KEY_COPILOT → Interest evaluation + conversation generation
+    GROQ_API_KEY_CHATBOT → Aria chatbot responses
+    GROQ_API_KEY         → Intelligence reports + copilot Q&A (fallback)
+
+LLM IS USED FOR:
+  1. JD Parsing — extract { role, skills, minExperience, location }
+  2. Interest Evaluation — score 0-100 + 5-turn conversation + outreach message
+  3. Intelligence Report — strengths, weaknesses, trajectory, recommendation
+  4. Recruiter Copilot — answer questions about the pipeline result
+  5. Aria Chatbot — multi-turn conversation with candidate context
+  6. Resume Parsing — extract candidate profile from pasted text
+
+HEURISTIC FALLBACKS (when LLM fails or rate-limits):
+  1. JD Parsing      → regex + keyword matching (SKILL_HINTS list)
+  2. Interest Score  → formula: base = 20 + align*50, with bonuses/penalties
+  3. Conversation    → pre-written templates based on match quality
+  4. Intelligence    → rule-based from skill matches and experience level
+  5. Copilot         → 8 question-type handlers using pipeline data directly
+  6. Chatbot         → heuristicAnswer() using candidateSummary text
+
+================================================================================
+5. THE 6 AGENTS
+================================================================================
+
+AGENT 1: JD PARSER
+  File: src/agents/jd-parser.ts
+  Input: JD text (string)
+  Output: ParsedJD { role, skills[], minExperience, location, rawText }
+  
+  How it works:
+    Sends JD text to Groq with instruction to return JSON with 4 fields.
+    If LLM fails, runs heuristics:
+      - Role: first non-blank line ≤ 80 chars, or keyword match for 10 role types
+      - Skills: filter 45-skill SKILL_HINTS list against normalised JD text
+      - Experience: regex for "1-4 years" → 1, "3+ years" → 3, "8 years" → 8
+      - Location: extract known city names, default "Hyderabad"
+    
+    Skill hints cover: Python, LLMs, NLP, RAG, PyTorch, TensorFlow, MLOps,
+    LangChain, LangGraph, Golang, Java, TypeScript, Postgres, MongoDB, Redis,
+    Elasticsearch, Kafka, Spark, Airflow, Docker, Kubernetes, AWS, GCP, CI/CD,
+    Terraform, Selenium, Playwright, Figma, and more (45 total).
+  
+  Key import: callGroqJson (groq.ts)
+  Uses key: GROQ_API_KEY_PARSER
+
+---
+
+AGENT 2: TALENT SEARCH
+  File: src/agents/talent-search.ts
+  Input: ParsedJD, CandidateProfile[], topK (default 20)
+  Output: CandidateMatch[] sorted by matchScore descending
+  
+  How it works:
+    For each candidate in the pool, computes matchScore:
+    
+    matchScore = (similarity × 50)
+               + (skillRatio × 35)
+               + experienceFitBonus    [strong=10, partial=6, weak=2]
+               + locationFitBonus      [strong=5, partial=3, weak=1]
+    
+    SIMILARITY: cosineLikeSimilarity(jdBlob, candidateBlob)
+      jdBlob     = role + skills + rawText
+      candidateBlob = currentRole + resumeText + skills
+      Algorithm: TF-IDF token frequency vectors, dot product / (|A|×|B|)
+    
+    SKILL MATCHING with synonym expansion:
+      15 synonym clusters map aliases to canonical forms:
+        postgres ↔ postgresql ↔ pg
+        llms ↔ llm ↔ large language models ↔ generative ai
+        kubernetes ↔ k8s
+        golang ↔ go
+        aws ↔ amazon web services
+        vector db ↔ vector databases ↔ pinecone ↔ chroma
+        langchain ↔ lang chain
+        langgraph ↔ lang graph
+        mlops ↔ ml ops
+        rag ↔ retrieval augmented generation
+        rest ↔ rest api ↔ rest apis
+        fine-tuning ↔ finetuning
+        data engineering ↔ etl ↔ data pipelines
+        ci/cd ↔ github actions ↔ gitlab ci
+        node.js ↔ nodejs ↔ node
+      Both JD skills and candidate skills are canonicalized before comparison.
+    
+    SKILL RATIO: matched / total JD skills required
+    
+    EXPERIENCE FIT:
+      strong  = candidate.experience >= parsedJD.minExperience
+      partial = candidate.experience + 1 >= parsedJD.minExperience
+      weak    = otherwise
+    
+    LOCATION FIT:
+      strong  = exact city match (case-insensitive, multi-city JD checks substring)
+      partial = JD says "remote" or "any" or "not specified"
+      weak    = otherwise
+    
+    Returns top K candidates by matchScore.
+  
+  Key import: cosineLikeSimilarity, clampScore (nlp.ts)
+  No LLM call — purely algorithmic
+
+---
+
+AGENT 3: INTEREST EVALUATION
+  File: src/agents/interest-agent.ts
+  Input: CandidateMatch, ParsedJD
+  Output: InterestEvaluation { interestScore, reasoning, outreachMessage, signals, conversation }
+  
+  How it works:
+    Sends candidate profile + JD to Groq with a calibration prompt.
+    
+    LLM Prompt enforces score bands:
+      skill overlap <25%  → score MUST be 20-45
+      skill overlap 25-50% → score MUST be 45-65
+      skill overlap 50-75% → score MUST be 62-80
+      skill overlap >75%  → score can be 75-95
+    
+    Conversation: 5-turn dialogue (recruiter opens, candidate responds × 2, recruiter closes)
+    The tone matches interest level:
+      High match  → "Sounds amazing! I'd love to know more..."
+      Medium match → "I'm open to hearing about it, but..."
+      Low match   → "I'm fairly settled, this seems like a stretch..."
+    
+    HEURISTIC FALLBACK (when LLM fails):
+      base = 20 + (skillAlignment × 50)
+        skillAlignment = matchedSkills / totalJDSkills
+        0% overlap → base 20
+        50% overlap → base 45
+        100% overlap → base 70
+      
+      expBonus: strong +15, partial +7, weak +0
+      locBonus: strong +10, partial +4, weak +0
+      
+      roleMismatchPenalty = -22 if career path mismatch detected
+        Tech signals: "engineer", "developer", "backend", "ml ", "researcher", etc.
+        Non-tech signals: "marketer", "marketing", "devrel", "bizops", "designer", etc.
+        Mismatch = tech applying for non-tech role (or vice versa)
+      
+      interestScore = clamp(base + expBonus + locBonus - mismatchPenalty, 0, 100)
+    
+    Outreach message: "Hi [First], your work as [role] with [skills] makes you a
+    strong fit for [parsedJD.role] at Deccan AI..."
+  
+  Key imports: callGroqJson (groq.ts), clampScore (nlp.ts)
+  Uses key: GROQ_API_KEY_COPILOT
+
+---
+
+AGENT 4: RANKER
+  File: src/agents/ranker.ts
+  Input: CandidateMatch[], InterestEvaluation[]
+  Output: RankedCandidate[] sorted by finalScore descending
+  
+  How it works:
+    Merges matched candidates with their evaluations by array index.
+    finalScore = clamp(matchScore × 0.6 + interestScore × 0.4, 0, 100)
+    Sorts descending. Assigns rank 1, 2, 3, ...
+    
+    WHY 60/40 SPLIT?
+      Match (objective skill fit) should be the primary signal — you cannot
+      fake missing skills. But interest (motivation, career alignment) matters
+      more than most ATS systems acknowledge. A candidate with 85 match + 40
+      interest is less valuable than 78 match + 82 interest for most roles.
+  
+  No LLM call — pure arithmetic
+
+---
+
+AGENT 5: INTELLIGENCE
+  File: src/agents/intelligence.ts
+  Input: CandidateMatch, ParsedJD
+  Output: IntelligenceReport { strengths[], weaknesses[], careerTrajectory, recommendation }
+  
+  How it works:
+    Sends stripped candidate data (name, role, skills, experience, education) + JD to Groq.
+    Requests a qualitative assessment.
+    
+    HEURISTIC FALLBACK:
+      Strengths built from: matched skills (if ≥ 3), experience fit, location fit
+      Weaknesses built from: missing skills (up to 2), experience gap
+      Trajectory: "Early-career AI engineer" if < 5y, "Experienced engineer" if ≥ 5y
+      Recommendation: "Strong fit" if ≥ 3 skill matches and not weak exp, else "Consider with training"
+  
+  Uses key: GROQ_API_KEY (default)
+
+---
+
+AGENT 6: COPILOT
+  File: src/agents/copilot.ts
+  Input: question (string), PipelineResult
+  Output: CopilotAnswer { answer, supportingSignals[] }
+  
+  How it works:
+    Passes a SLIM payload to Groq (top 8 candidates × 12 fields only — ~400 tokens).
+    This avoids the rate-limit that caused the original bug (full 20-candidate JSON = ~3000 tokens).
+    
+    HEURISTIC (8 question patterns, all using real candidate names):
+      "lowest risk" / "safest"  → filter riskScore.level === "low", sort by %
+      "screening" / "high risk" → filter riskScore.level === "high" or missingSkills > 3
+      "compare" / "vs"          → side-by-side top 2 with all scores
+      "why ranked" + [name]     → full scoring breakdown for named candidate
+      "explain ranking"         → formula + top 3 list
+      "best fit" / "hire now"   → strong expFit + low risk candidate
+      "skill gaps"              → missing skills for top 3
+      "strongest technical"     → sort by matchScore, return highest
+      "outreach" / "message"    → return that candidate's outreachMessage
+      default                   → top 3 summary with all scores
+  
+  Uses key: GROQ_API_KEY (default)
+
+================================================================================
+6. SCORING ALGORITHMS (EXACT FORMULAS)
+================================================================================
+
+MATCH SCORE (0–100):
+  matchScore = clamp(
+    cosineSimilarity(jdBlob, candidateBlob) × 50
+    + (matchedSkills / totalJDSkills) × 35
+    + expFitBonus    [strong=10, partial=6, weak=2]
+    + locFitBonus    [strong=5, partial=3, weak=1]
+  , 0, 100)
+
+INTEREST SCORE (0–100):
+  base       = 20 + (matchedSkills/totalJDSkills) × 50
+  expBonus   = expFit === "strong" ? 15 : expFit === "partial" ? 7 : 0
+  locBonus   = locFit === "strong" ? 10 : locFit === "partial" ? 4 : 0
+  mismatch   = detectRoleMismatch(candidateRole, jdRole) ? 22 : 0
+  interestScore = clamp(base + expBonus + locBonus - mismatch, 0, 100)
+
+FINAL SCORE (0–100):
+  finalScore = clamp(matchScore × 0.6 + interestScore × 0.4, 0, 100)
+
+RISK SCORE (additive penalty model):
+  points = 0
+  if interestScore < 50: points += 30   "Low interest signal"
+  if interestScore < 70: points += 15   "Moderate interest"
+  if expFit === "weak":  points += 25   "Experience mismatch"
+  if expFit === "partial": points += 10 "Some experience gap"
+  if locFit === "weak":  points += 15   "Location mismatch"
+  if missingSkills > 2:  points += 20   "Missing N key skills"
+  if matchScore < 60:    points += 10   "Lower match score"
+  
+  level = points > 60 ? "high" : points > 35 ? "medium" : "low"
+
+COSINE SIMILARITY:
+  tokens = text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(" ").filter(len > 2)
+  freqMap = count occurrences of each token
+  dot = sum of (freqA[token] × freqB[token]) for all common tokens
+  sim = dot / (sqrt(sum(freqA²)) × sqrt(sum(freqB²)))
+
+================================================================================
+7. EVERY FILE — PATH, PURPOSE, EXPORTS, CONNECTIONS
+================================================================================
+
+src/
+├── types/
+│   └── index.ts
+│       PURPOSE: All shared TypeScript interfaces
+│       EXPORTS: CandidateProfile, CandidateInput, ParsedJD, MatchBreakdown,
+│                CandidateMatch, ConversationMessage, InterestEvaluation,
+│                IntelligenceReport, RiskScore, RankedCandidate,
+│                PipelineTraceStep, PipelineResult, PipelineRequest, CopilotAnswer
+│       USED BY: Every agent, API route, component, page
+│
+├── lib/
+│   ├── groq.ts
+│   │   PURPOSE: Groq API client wrapper
+│   │   EXPORTS: callGroqJson<T>(), callGroqTextStrict(), GroqKeyName
+│   │   IMPORTS: Nothing
+│   │   USED BY: jd-parser, interest-agent, intelligence, copilot, chatbot route
+│   │
+│   ├── nlp.ts
+│   │   PURPOSE: Text processing utilities
+│   │   EXPORTS: normalizeText(), tokenize(), cosineLikeSimilarity(), clampScore()
+│   │   IMPORTS: Nothing
+│   │   USED BY: talent-search, interest-agent, ranker, jd-parser
+│   │
+│   ├── candidate-store.ts
+│   │   PURPOSE: Candidate pool — 110+ synthetic profiles + upload store
+│   │   EXPORTS: loadCandidates(), resolveCandidatePool(), normalizeCandidateInput(),
+│   │            addUploadedCandidate(), getUploadedCandidates(), getUploadedCandidateCount()
+│   │   IMPORTS: types
+│   │   USED BY: orchestrator, candidate-intelligence, upload route, candidates route
+│   │   NOTE: THIS IS WHERE ALL CANDIDATE DATA LIVES (see Section 11)
+│   │
+│   ├── candidate-intelligence.ts
+│   │   PURPOSE: Enrich pool candidates with general (non-JD) scores and conversations
+│   │   EXPORTS: getCandidatePoolRanked(), getCandidateById()
+│   │   IMPORTS: candidate-store, risk, types
+│   │   USED BY: candidates/page.tsx, candidates/[id]/page.tsx
+│   │
+│   ├── risk.ts
+│   │   PURPOSE: Calculate hiring risk score from ranked candidate
+│   │   EXPORTS: calculateRiskScore(candidate): RiskScore
+│   │   IMPORTS: types
+│   │   USED BY: orchestrator, candidate-intelligence
+│   │
+│   ├── orchestrator.ts
+│   │   PURPOSE: Execute the full 6-agent pipeline
+│   │   EXPORTS: runPipeline(input: PipelineRequest): Promise<PipelineResult>
+│   │   IMPORTS: jd-parser, talent-search, interest-agent, ranker, intelligence,
+│   │            candidate-store, risk, types
+│   │   USED BY: /api/orchestrate route
+│   │
+│   └── pipeline-context.tsx
+│       PURPOSE: React Context for sharing PipelineResult globally
+│       EXPORTS: PipelineProvider, usePipeline()
+│       IMPORTS: React, types
+│       USED BY: layout.tsx (wraps app), scout/page.tsx (sets), ai-chat-popup (reads)
+│
+├── agents/
+│   ├── jd-parser.ts     — AGENT 1 (see Section 5)
+│   ├── talent-search.ts — AGENT 2
+│   ├── interest-agent.ts — AGENT 3
+│   ├── ranker.ts        — AGENT 4
+│   ├── intelligence.ts  — AGENT 5
+│   └── copilot.ts       — AGENT 6
+│
+├── app/
+│   ├── globals.css
+│   │   PURPOSE: Global styles, CSS classes, keyframe animations
+│   │   CLASSES: glass-panel, surface-panel, neon-outline, neon-strong,
+│   │            section-reveal, stagger-row, score-bar-track, score-bar-fill,
+│   │            rank-gold/silver/bronze, chip, chip-active, gradient-text,
+│   │            aria-panel, aria-header, aria-msg-user, aria-msg-ai,
+│   │            aria-chip, aria-textarea, aria-send-btn, aria-launch, etc.
+│   │
+│   ├── layout.tsx
+│   │   PURPOSE: Root layout — wraps entire app
+│   │   WRAPS: PipelineProvider > FloatingNavbar + children + AIChatPopup
+│   │
+│   ├── page.tsx               — Landing page (/)
+│   ├── scout/page.tsx         — Main workspace (/scout)
+│   ├── candidates/page.tsx    — Pool browser (/candidates)
+│   ├── candidates/[id]/page.tsx — Candidate detail (/candidates/[id])
+│   ├── insights/page.tsx      — Analytics dashboard (/insights)
+│   ├── upload/page.tsx        — Add candidate (/upload)
+│   ├── dashboard/page.tsx     — Placeholder (/dashboard)
+│   │
+│   └── api/
+│       ├── orchestrate/route.ts    — POST /api/orchestrate
+│       ├── parse-jd/route.ts       — POST /api/parse-jd
+│       ├── search-candidates/route.ts — POST /api/search-candidates
+│       ├── evaluate-interest/route.ts — POST /api/evaluate-interest
+│       ├── rank/route.ts           — POST /api/rank
+│       ├── copilot/route.ts        — POST /api/copilot
+│       ├── chatbot/route.ts        — POST /api/chatbot
+│       ├── candidates/route.ts     — GET /api/candidates
+│       └── upload-candidate/route.ts — POST /api/upload-candidate
+│
+└── components/
+    ├── floating-navbar.tsx     — Fixed top navigation (ScoutAI brand)
+    ├── jd-input.tsx            — JD textarea + preset templates
+    ├── ranking-table.tsx       — Candidate table with score bars
+    ├── candidate-card.tsx      — 5-tab detailed candidate view
+    ├── ai-chat-popup.tsx       — Aria floating chatbot
+    ├── pipeline-visualization.tsx — Step progress tracker
+    ├── talent-map-chart.tsx    — Location bar chart
+    ├── charts.tsx              — RadarChart, DonutChart, RingGauge, HistogramChart, AnimatedNumber
+    ├── skill-gap-analyzer.tsx  — Skill match/miss visualization
+    ├── intelligence-report-card.tsx — Strengths/weaknesses display
+    └── risk-score-badge.tsx    — Risk level badge
+
+================================================================================
+8. EVERY COMPONENT — WHAT IT SHOWS, WHAT IT RECEIVES
+================================================================================
+
+FLOATING NAVBAR (floating-navbar.tsx)
+  Shows: "ScoutAI" brand + Deccan AI logo, nav links (Home, Scout, Candidates,
+         Upload CV, Insights), Copilot shortcut link
+  State: isScrolled — adds glass blur when page scrolls > 24px
+  No props (reads from router internally via Link)
+
+JD INPUT (jd-input.tsx)
+  Shows: 3 preset template chips, large textarea, "Find Candidates" button
+  Props: value, onChange, onSubmit, isLoading
+  Template chips: ML Engineer, Backend Engineer, Data Scientist
+  Spinner: animated spin border when isLoading
+
+RANKING TABLE (ranking-table.tsx)
+  Shows: Table with Rank badge (gold/silver/bronze for top 3), Name+Role,
+         Match score + animated bar, Interest + bar (hidden <640px), Risk chip
+         (hidden <768px), Final score + bar
+  Props: candidates[], onSelect(candidate), selectedCandidateId?
+  Hover: reveals top 4 skills inline
+  Export: "↓ Export CSV" button downloads ranked table as CSV file
+  Selected: cyan left-border highlight
+
+CANDIDATE CARD (candidate-card.tsx)
+  Shows: 5-tab interface for a single ranked candidate
+  Props: candidate (RankedCandidate)
+  Header: Rank badge, name, role, location, experience, risk badge, score pills
+  
+  Tab 1 — OVERVIEW:
+    • Education card (degree, college, graduation year)
+    • Experience card (total years, current role, location)
+    • Work history (2 roles with years and highlights)
+    • Certifications list (name, issuer, year)
+    • AI Outreach Message box (cyan tinted)
+  
+  Tab 2 — SKILLS:
+    • Skill coverage arc gauge (% of JD skills matched)
+    • Matched skills as green checkmark pills
+    • Missing skills as red X pills
+    • Experience fit + location fit badges
+    • Training gap note if missing > 0
+    • Notes from breakdown
+  
+  Tab 3 — CONVERSATION:
+    • 5-turn chat bubbles (recruiter=cyan left, candidate=violet right)
+    • Avatar circles (R=recruiter, C=candidate)
+    • Interest score + reasoning at bottom
+    • "Simulated outreach conversation" label
+  
+  Tab 4 — INTELLIGENCE:
+    • Strengths list (cyan bullets)
+    • Weaknesses list (yellow bullets)
+    • Career trajectory paragraph
+    • Recommendation highlighted box
+  
+  Tab 5 — ANALYTICS:
+    • RadarChart (5-axis: Match, Interest, Skills, Exp Fit, Location)
+    • 3× RingGauge (Match, Interest, Final — different colors)
+    • Dimension breakdown bars (animated, color per dimension)
+
+AI CHAT POPUP / ARIA (ai-chat-popup.tsx)
+  Shows: Robot circle launch button (bottom-right), Aria chat panel when open
+  State: isOpen, messages[], input, isLoading
+  Launch button: Robot SVG icon, pulse-ring, "Happy to assist!" / "Aria · ready" label
+  Panel header: "Aria" name, candidate count
+  Quick chips: 4 contextual suggestions (from top candidates if pipeline loaded)
+  Messages: user (cyan right) / assistant (dark left) with fallback note
+  Input: textarea (Enter to send), send arrow button
+  Feature: Rate-limit fallback — answers from pipeline data with "· from pipeline data" note
+
+PIPELINE VISUALIZATION (pipeline-visualization.tsx)
+  Shows: Progress bar (% complete), 6 step nodes with vertical connector line
+  Props: steps[] { name, completed }, currentStep?
+  Node states: completed (✓ + cyan glow), active (icon + pulse + "processing"), pending (icon, gray)
+  Node icons: ⬡ ⧖ ◈ ⊕ ◉ ★
+
+TALENT MAP CHART (talent-map-chart.tsx)
+  Shows: Top 5 locations with horizontal gradient bars and count badges
+  Props: locations[] { location, count }
+
+CHARTS (charts.tsx)
+  RadarChart — 5-axis pentagon spider chart
+    Props: dimensions[] { label, value }, size?
+    Renders: Grid rings (5 levels), axis lines, animated data polygon (cyan fill),
+             data point dots, dimension labels + values
+    Animation: Springs from center to full size on mount
+  
+  DonutChart — Animated ring chart
+    Props: segments[] { label, value, color, glow? }, size?, strokeWidth?, label?, sublabel?
+    Renders: Background track, colored arc segments with glow filter, center text
+    Animation: stroke-dasharray springs on mount
+  
+  RingGauge — Single progress arc
+    Props: value (0-100), size?, color?, label?
+    Renders: Gray track, colored arc (springs on mount), center number, label below
+  
+  HistogramChart — Vertical bar chart
+    Props: data[] { label, value }, height?, barColor?
+    Renders: Bars grow from bottom with staggered delays, hover shows count, x labels
+  
+  AnimatedNumber — Count-up text
+    Props: value, duration?, suffix?
+    Renders: Animates from 0 to value over duration ms
+
+SKILL GAP ANALYZER (skill-gap-analyzer.tsx)
+  Shows: Circular coverage gauge, exp/loc fit badges, matched skill pills (green),
+         missing skill pills (red), training gap warning
+  Props: breakdown (MatchBreakdown)
+
+INTELLIGENCE REPORT CARD (intelligence-report-card.tsx)
+  Shows: Strengths list, weaknesses list, career direction text, recommendation
+  Props: report (IntelligenceReport)
+
+RISK SCORE BADGE (risk-score-badge.tsx)
+  Shows: "LOW/MEDIUM/HIGH Risk" label, percentage, factor list
+  Props: riskScore (RiskScore)
+  Colors: low=green, medium=yellow, high=red
+
+================================================================================
+9. API ROUTES — ALL ENDPOINTS
+================================================================================
+
+POST /api/orchestrate
+  Input:  { jd: string, topK?: number, candidates?: CandidateInput[] }
+  Output: PipelineResult { parsedJD, candidates[], talentMap[], trace[], aiMode }
+  Does:   Runs full 6-agent pipeline. Main entry point for the app.
+  Time:   4-8 seconds (Groq dependent)
+
+POST /api/parse-jd
+  Input:  { jd: string }
+  Output: { parsedJD: ParsedJD }
+  Does:   Standalone JD parsing only
+
+POST /api/search-candidates
+  Input:  { parsedJD?: ParsedJD, jd?: string, limit?: number, candidates?: CandidateInput[] }
+  Output: { candidates: CandidateMatch[] }
+  Does:   Standalone search only
+
+POST /api/evaluate-interest
+  Input:  { candidate: CandidateMatch, parsedJD: ParsedJD }
+  Output: { evaluation: InterestEvaluation }
+  Does:   Standalone interest evaluation for one candidate
+
+POST /api/rank
+  Input:  { matchedCandidates: CandidateMatch[], evaluations: InterestEvaluation[] }
+  Output: { candidates: RankedCandidate[] }
+  Does:   Standalone ranking only
+
+POST /api/copilot
+  Input:  { question: string, result: PipelineResult }
+  Output: CopilotAnswer { answer, supportingSignals[] }
+  Does:   Answers questions about pipeline result (recruiter copilot)
+
+POST /api/chatbot
+  Input:  { message: string, messages?: ChatMessage[], candidateSummary?: string }
+  Output: { answer: string, fallback?: boolean }
+  Does:   Multi-turn Aria chat. Injects candidate summary into system prompt.
+          Falls back to heuristic if Groq unavailable.
+
+POST /api/upload-candidate
+  Input:  JSON { text: string } or FormData { text: string }
+  Output: { success, candidate: ParsedCandidate, message }
+  Does:   Parses resume text via Groq, adds to global store
+
+GET /api/candidates
+  Input:  none
+  Output: SlimCandidate[] (id, name, role, location, exp, skills, education, isUploaded)
+  Does:   Returns all candidates (pool + uploaded). Used by /candidates page.
+
+================================================================================
+10. DATA FLOW (REQUEST LIFECYCLE)
+================================================================================
+
+FULL PIPELINE REQUEST:
+  1. User pastes JD → clicks "Find Candidates" on /scout page
+  2. Scout page calls POST /api/orchestrate { jd, topK: 20 }
+  3. API route calls runPipeline(input)
+  4. orchestrator.ts:
+     a. parseJD(jd) → Groq/heuristic → ParsedJD [~0.5s]
+     b. resolveCandidatePool() → loads all 110+ candidates from candidate-store.ts
+     c. searchCandidates(parsedJD, pool, 20) → scores all 110 candidates → top 20 [<5ms]
+     d. Promise.all(top20.map(c => evaluateInterest(c, parsedJD)))
+        → Groq called 20 times in parallel → InterestEvaluation[20] [~3-5s]
+     e. rankCandidates(matches, evaluations) → sorted RankedCandidate[20] [<1ms]
+     f. Promise.all(ranked.map(c => generateIntelligenceReport(c, parsedJD)))
+        → Groq called 20 times in parallel → IntelligenceReport[20] [~2-4s]
+     g. ranked.map(c => calculateRiskScore(c)) → RiskScore[20] [<1ms]
+     h. Build talent map: group candidates by location
+  5. Return PipelineResult to scout/page.tsx
+  6. Scout page calls setPipelineResult(result) → updates PipelineContext
+  7. RankingTable renders with animated bars
+  8. TalentMapChart renders location bars
+  9. Recruiter Copilot quick chips populate with candidate names
+  10. AIChatPopup (Aria) reads PipelineContext → shows "20 candidates loaded"
+
+COPILOT REQUEST:
+  1. User clicks chip or types question in Recruiter Copilot
+  2. Scout page calls POST /api/copilot { question, result }
+  3. copilot.ts builds slim payload (top 8 candidates, 12 fields each)
+  4. Groq returns answer OR heuristicAnswer() handles it
+  5. Answer appears with typewriter animation in copilot panel
+
+ARIA CHAT REQUEST:
+  1. User opens Aria, types message
+  2. ai-chat-popup.tsx builds candidateSummary from PipelineContext
+  3. Calls POST /api/chatbot { message, messages, candidateSummary }
+  4. chatbot route injects summary into system prompt
+  5. Groq OR heuristicAnswer() returns response
+  6. Message appears in chat panel
+
+CANDIDATE POOL BROWSER:
+  1. User navigates to /candidates
+  2. Page calls GET /api/candidates on mount
+  3. Returns pool + uploaded candidates
+  4. Filters applied client-side
+  5. Click card → /candidates/[id]
+  6. getCandidateById(id) from candidate-intelligence.ts
+  7. CandidateCard renders with pool-level scores + Conversation tab
+
+================================================================================
+11. WHERE THE CANDIDATE DATA LIVES
+================================================================================
+
+PRIMARY STORE: src/lib/candidate-store.ts
+  This file contains ALL synthetic candidate data. There is NO JSON file.
+  The data is generated programmatically from:
+  
+  NAMES array (110+ names, ~line 110):
+    Mix of Indian names (Rahul Sharma, Ananya Iyer, Vikram Reddy, etc.)
+    US-based names (Alex Chen, Jordan Patel, Marcus Williams, etc.)
+    Non-technical role names (Shreyas Venkataraman, Meenakshi Iyengar, etc.)
+  
+  ROLES array (18 entries, ~line 39):
+    "AI Backend Engineer", "ML Researcher", "Automation Tester",
+    "ML Engineer - Robotics", "Founding Engineer - ML Demand Generation",
+    "Founding Engineer - Machine Learning", "Product Designer",
+    "Technical Content Manager", "Program Manager", "Technical Trainer",
+    "Revenue Operations Specialist", "AI Marketer / DevRel",
+    "BizOps Lead", "Marketing Manager", "Founder's Office"
+  
+  ROLE_SKILL_ARCHETYPES object (18 role families, 3-5 variants each):
+    ai_backend   → Python, LangChain, LangGraph, Kubernetes, Docker, AWS, Postgres...
+    ml_researcher → Python, PyTorch, NLP, LLMs, Benchmarking, Agent Frameworks...
+    automation_tester → Python/Java, Selenium, Playwright, CI/CD, JMeter...
+    founding_ml  → Python, LLMs, RAG, LangChain, MLOps, Vector DB...
+    devrel       → Python, JS, Content Strategy, Storytelling, Developer Advocacy...
+    bizops       → Strategic Planning, OKR Management, Financial Modeling...
+    marketing    → Growth Marketing, Content Strategy, SEO, Social Media...
+    [etc.]
+  
+  LOCATIONS array (20 entries with distribution):
+    12× Hyderabad (60%)
+    4× Mountain View (20%)
+    2× Bangalore, 1× Chennai, 1× Mumbai (20%)
+  
+  DEGREES array (12 entries): B.Tech CS, MBA, M.Tech AI, M.S. CS, B.A. Comm, etc.
+  COLLEGES array (20 entries): IIT Madras/Bombay/Delhi, BITS, NITs, IIM, ISB, XLRI, etc.
+  CERTIFICATIONS array (10 entries): AWS ML, TensorFlow, Databricks, Google Cloud, etc.
+  ROLE_HIGHLIGHTS object: 2 achievement sentences per role (pulled from real Deccan AI JDs)
+  
+  loadCandidates() builds profiles deterministically:
+    Each index (0-109) → fixed name, role, skills (from archetype), experience (2+(i%9)),
+    location (from array), college, degree, certifications, work history
+  
+  UPLOADED CANDIDATES:
+    global._uploadedCandidates (Node.js global variable)
+    Persists for server lifetime
+    Accessible via getUploadedCandidates()
+    Added via addUploadedCandidate(CandidateInput)
+
+INTELLIGENCE-ENRICHED STORE: src/lib/candidate-intelligence.ts
+  getCandidatePoolRanked() re-enriches every candidate with:
+    matchScore, interestScore, finalScore (heuristic, no LLM)
+    breakdown (skill matches vs. CORE_SKILLS hardcoded list)
+    intelligenceReport (heuristic strengths/weaknesses)
+    riskScore
+    conversation (5-turn simulated outreach, see buildPoolConversation())
+
+PIPELINE RESULT (runtime):
+  After running /api/orchestrate, the full RankedCandidate[] (with real LLM scores)
+  is stored in PipelineContext (React state). This resets on page refresh.
+
+================================================================================
+12. HOW COMPONENTS ARE CONNECTED
+================================================================================
+
+Root Layout (layout.tsx)
+  └── PipelineProvider (lib/pipeline-context.tsx)
+      ├── FloatingNavbar (components/floating-navbar.tsx)
+      ├── [Page content]
+      └── AIChatPopup (components/ai-chat-popup.tsx)
+              reads: usePipeline() → pipelineResult
+              calls: /api/chatbot
+
+/scout page (scout/page.tsx)
+  reads: usePipeline() → setPipelineResult()
+  calls: /api/orchestrate → PipelineResult
+  calls: /api/copilot → CopilotAnswer
+  renders:
+    JDInput → onSubmit → runOrchestration()
+    PipelineVisualization → pipelineDisplay (computed from result.trace)
+    RankingTable → result.candidates → onSelect → setSelected()
+    TalentMapChart → result.talentMap.slice(0, 5)
+    CandidateCard → selected (RankedCandidate)
+    [Copilot panel inline in scout page]
+
+/candidates page (candidates/page.tsx)
+  calls: GET /api/candidates → SlimCandidate[]
+  filters locally: name, location, experience
+  navigates to: /candidates/[id]
+
+/candidates/[id] page
+  calls: getCandidateById(id) from candidate-intelligence.ts
+  renders: CandidateCard with full enriched candidate (including conversation)
+
+/insights page (insights/page.tsx)
+  calls: loadCandidates() directly (pool data only)
+  renders: AnimatedNumber, DonutChart, HistogramChart, skill bars, role bars
+
+/upload page (upload/page.tsx)
+  calls: POST /api/upload-candidate { text }
+  on success: shows result candidate card
+
+ARIA CHATBOT DATA FLOW:
+  scout page → setPipelineResult(payload)
+    → PipelineContext.pipelineResult updated
+    → AIChatPopup reads pipelineResult via usePipeline()
+    → buildCandidateSummary(pipelineResult) → structured text of top 10 candidates
+    → passed as candidateSummary in every /api/chatbot call
+    → chatbot route injects into system prompt
+
+================================================================================
+13. SAMPLE WEBSITE FLOW (USER WALKTHROUGH)
+================================================================================
+
+STEP 1: Land on Home (/)
+  See: "Build ranked, explainable talent shortlists with AI"
+  See: 5-step pipeline overview
+  Action: Click "Start Scouting" → goes to /scout
+
+STEP 2: Scout Workspace (/scout)
+  See: JD Input with 3 preset template chips
+  Action: Click "ML Engineer" chip → textarea fills with Deccan AI ML Engineer JD
+  Action: Click "Find Candidates →"
+
+STEP 3: Pipeline Runs
+  See: 6 steps animate as they complete (Parsing JD... Searching Talent... etc.)
+  Time: 4-8 seconds
+  See: Pipeline Summary panel (candidates searched, top score, avg match, low risk count)
+
+STEP 4: Results Appear
+  See: Ranked table with 20 candidates
+       - #1 candidate has gold badge, animated score bars
+       - Each row shows Match / Interest / Risk chip / Final
+       - Hover on row → top 4 skills appear inline
+  See: Talent Map on the right (Hyderabad dominates, Mountain View next)
+  Action: Click any row → candidate card appears below
+
+STEP 5: Explore Candidate Card
+  Tab "Overview": Education (IIT Madras), work history, outreach message
+  Tab "Skills": Green pills (matched), red pills (missing), coverage arc
+  Tab "Conversation": 5 chat messages, recruiter asks, candidate responds excitedly
+  Tab "Intelligence": Strengths, weaknesses, recommendation
+  Tab "Analytics": Pentagon radar chart, 3 ring gauges
+
+STEP 6: Use Recruiter Copilot
+  See: Copilot panel on right with categorised quick chips
+  Click: "Why is [Candidate] ranked #1?" → typewriter answer appears
+  Click: "Who has the lowest hiring risk?" → real candidate names, risk data
+  Type: "Compare top 2" → side-by-side comparison
+
+STEP 7: Use Aria Chatbot (bottom right)
+  Click: Robot circle button → chat panel opens
+  See: "Aria · ready" label, 20 candidates in context
+  Type: "Who has the best fit for immediate hire?"
+  See: Specific answer with candidate name, scores, evidence
+
+STEP 8: Browse Candidates (/candidates)
+  See: Grid of all 110+ candidates, no scores (JD-dependent)
+  Filter: Hyderabad → shows ~66 candidates
+  Click: Any candidate → /candidates/[id]
+  See: Full candidate card with Conversation tab visible
+
+STEP 9: View Insights (/insights)
+  See: 4 KPI cards (count-up animation)
+  See: Skill breakdown donut (60% ML skills, 25% Backend, etc.)
+  See: Experience histogram (most candidates 4-6 years)
+  See: Skill cloud (Python largest, LLMs next)
+
+STEP 10: Add a Candidate (/upload)
+  See: Clean textarea, example loader button
+  Action: Click "Load example" → fills with Sneha Patel's resume
+  Action: Click "Parse & Add to Pool"
+  See: Success card → Sneha added with skills, role, location
+  Action: Go back to /scout, run same JD → Sneha appears in results
+
+================================================================================
+14. HOW TO RUN THE PROJECT
+================================================================================
+
+PREREQUISITES:
+  - Node.js 20 (via nvm recommended)
+  - npm 10+
+  - A Groq API key (free at console.groq.com)
+
+SETUP:
+  1. Navigate to project:
+     cd "AI Powedered Talent Scout/talent-scout-agent"
+  
+  2. Install dependencies:
+     npm install
+  
+  3. Set up environment:
+     Copy .env.example to .env.local and fill in:
+       GROQ_API_KEY=your_groq_key_here
+       GROQ_MODEL=llama-3.1-8b-instant
+       
+       Optional (to split rate limits):
+       GROQ_API_KEY_PARSER=
+       GROQ_API_KEY_COPILOT=
+       GROQ_API_KEY_CHATBOT=
+
+RUN DEV SERVER:
+  If Node is in PATH:
+    npm run dev
+    → Open http://localhost:3000
+  
+  If using nvm on Mac (node not in system PATH):
+    export PATH="$HOME/.nvm/versions/node/v20.20.2/bin:$PATH"
+    node node_modules/.bin/next dev --webpack --port 3000
+    
+    NOTE: Use --webpack flag (not turbopack) to avoid CSS processing issues
+    on macOS when node is not in system PATH.
+
+BUILD FOR PRODUCTION:
+    npm run build
+    npm start
+
+DEPLOY TO VERCEL:
+    npm install -g vercel
+    vercel deploy
+    → Set GROQ_API_KEY in Vercel dashboard under Environment Variables
+
+================================================================================
+15. WHAT MAKES THIS NOVEL / UNIQUE
+================================================================================
+
+1. AI-SIMULATED OUTREACH CONVERSATION
+   Most talent tools produce a score and a static "outreach template".
+   ScoutAI generates a REALISTIC 5-turn dialogue that reveals WHY the candidate
+   would or wouldn't be interested. A hesitant candidate says
+   "I'm fairly settled, this seems like a stretch from my current role."
+   An excited candidate says "I've been following Deccan AI's work!"
+   This makes the interest score AUDITABLE and EXPLAINABLE — not a black box.
+
+2. INTEREST SCORE ANCHORED TO SKILL ALIGNMENT
+   Most systems give high interest to candidates who are "enthusiastic" regardless
+   of fit. ScoutAI enforces: if skill overlap < 25%, interest CANNOT exceed 45.
+   A backend engineer won't be genuinely interested in a marketing role.
+   The role-mismatch detector (-22 penalty) handles cross-domain transitions.
+
+3. FULL PIPELINE WITH EXPLAINABILITY AT EVERY STEP
+   Every score is broken down. Every component has a "why".
+   - Match: skill-by-skill breakdown (matched + missing)
+   - Interest: score band + reasoning text + conversation
+   - Risk: every contributing factor listed
+   - Intelligence: strengths from actual skill data, not generated vagueness
+
+4. RECRUITER COPILOT WITH SMART FALLBACK
+   The copilot never fails. 8 question patterns are handled without LLM.
+   "Who has the lowest risk?" → sorted by riskScore.percentage from pipeline data.
+   No other submission will have this level of graceful degradation.
+
+5. CONVERSATION ON EVERY CANDIDATE (EVEN POOL BROWSE)
+   Even when browsing candidates WITHOUT running a pipeline search, every
+   candidate has a realistic outreach conversation showing how Deccan AI
+   would approach them. This demonstrates the product beyond just one pipeline.
+
+6. SPLIT API KEY ARCHITECTURE
+   4 separate Groq keys for 4 agent types. This isn't just configuration —
+   it means the system can sustain 4× the rate of LLM calls before hitting
+   limits. The interest evaluation (20 parallel calls per pipeline run) is the
+   most expensive step; using a dedicated key prevents the copilot from being
+   starved.
+
+7. MULTI-AGENT SEPARATION OF CONCERNS
+   Each agent has ONE job, one input type, one output type. Adding a new scoring
+   signal (e.g., GitHub activity, publication count) means adding ONE agent,
+   not modifying a monolithic pipeline function.
+
+================================================================================
+16. TRADE-OFFS AND DESIGN DECISIONS
+================================================================================
+
+IN-MEMORY STORE vs DATABASE
+  CHOSE: global._uploadedCandidates
+  REASON: Zero infra, works for demo
+  TRADE-OFF: Resets on server restart, no persistence across users
+  PRODUCTION FIX: PostgreSQL with uploaded_candidates table
+
+SYNTHETIC CANDIDATES vs REAL DATA
+  CHOSE: Synthetic profiles generated from role archetypes
+  REASON: Privacy (no real candidate PII), deterministic, always available
+  TRADE-OFF: Not real diversity of backgrounds
+  PRODUCTION FIX: Real ATS integration (Greenhouse, Lever)
+
+TF-IDF SIMILARITY vs EMBEDDINGS
+  CHOSE: Token frequency cosine similarity
+  REASON: Zero latency (<1ms for 110 candidates), no API call needed
+  TRADE-OFF: Semantic misses (e.g., "ML" vs "machine learning" requires synonym map)
+  PRODUCTION FIX: Pre-compute embeddings with text-embedding-3-small, use Pinecone
+
+GROQ vs OPENAI
+  CHOSE: Groq
+  REASON: 5-10× faster inference, free tier, enough quality for structured JSON
+  TRADE-OFF: 6000 TPM limit on free tier (mitigated by 4 keys)
+  PRODUCTION FIX: Groq paid tier or OpenAI for higher limits
+
+SINGLE VERCEL DEPLOYMENT vs MICROSERVICES
+  CHOSE: Everything in one Next.js app
+  REASON: Simple, fast, zero DevOps overhead
+  TRADE-OFF: Agent evaluation runs in serverless function (max 30s timeout)
+  PRODUCTION FIX: Separate worker queue for parallel agent evaluation
+
+PARALLEL INTEREST EVALUATION
+  CHOSE: Promise.all(candidates.map(evaluateInterest))
+  REASON: 3-5s total instead of 20× sequential calls (60-100s)
+  TRADE-OFF: All 20 calls consume rate limit simultaneously
+  PRODUCTION FIX: Batched with concurrency control (max 5 at once)
+
+================================================================================
+17. ENVIRONMENT VARIABLES
+================================================================================
+
+Required:
+  GROQ_API_KEY=gsk_...         Default key for all LLM calls
+
+Optional (override per agent to split rate limits):
+  GROQ_API_KEY_PARSER=gsk_...  Used by: JD parsing, resume text extraction
+  GROQ_API_KEY_COPILOT=gsk_... Used by: Interest evaluation, conversation generation
+  GROQ_API_KEY_CHATBOT=gsk_... Used by: Aria chatbot responses
+  GROQ_MODEL=llama-3.1-8b-instant  Override the model
+
+How fallback works:
+  resolveApiKey("parser") → GROQ_API_KEY_PARSER ?? GROQ_API_KEY
+  resolveApiKey("copilot") → GROQ_API_KEY_COPILOT ?? GROQ_API_KEY
+  resolveApiKey("chatbot") → GROQ_API_KEY_CHATBOT ?? GROQ_API_KEY
+  resolveApiKey("default") → GROQ_API_KEY
+
+If NO key is set:
+  All LLM calls return null
+  All agents run on heuristic fallback mode
+  App still works — scores are deterministic, conversations are templated
+  "AI fallback mode active" banner appears on Scout page
+
+================================================================================

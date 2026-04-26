@@ -1,0 +1,799 @@
+Deccan AI Automation
+Automation Tester
+3 Years
+Hyderabad
+Full-Time
+About Deccan AI
+Deccan AI is a high-growth, venture-backed AI model training and evaluation company headquartered in the Bay Area. Founded by alumni of IIT Bombay, IIM Ahmedabad, and ex-Google, we partner with the world’s top AI frontier labs including Google DeepMind, Snowflake, and several cutting-edge research groups. We are backed by Prosus Ventures, and our India office is based in Hyderabad.
+We’re not just participating in the AI race we’re building the infrastructure that powers it.
+With 1M+ global experts, advanced automation, and vertically integrated platforms, we deliver the gold-standard data that world-class AI models rely on. The AI data annotation market is exploding set to quadruple by 2032. The opportunity? Massive, and you can help define the future.
+Key Requirements:
+• 1–3 years of solid hands-on automation engineering experience
+• Experience contributing to or building UI automation frameworks
+• Experience with UI automation tools such as:
+ Selenium, Playwright, Cypress, TestNG, Cucumber, PyTest, etc.
+• Experience with API automation tools such as:
+RestAssured, PyTest, Postman, Karate, etc.
+• Basic exposure to Mobile automation (Appium or WebdriverIO)
+• Basic performance testing exposure using:
+ JMeter, k6, etc.
+• Strong programming fundamentals in Java / Python / JavaScript
+• Understanding of CI/CD integration concepts
+• Experience working with Bitbucket and GitHub repositories
+• Basic understanding of microservices and distributed systems
+• Exposure to cloud environments (AWS / GCP / Azure preferred)
+• Strong debugging and analytical skills
+AI / ML Testing Exposure (Preferred):
+• Understanding of LLM output validation
+• Exposure to prompt testing and regression validation
+• Basic understanding of hallucination detection and grounding validation
+• Familiarity with AI evaluation concepts such as semantic similarity scoring and response consistency
+• Interest in building structured AI validation pipelines
+Responsibilities:
+• Develop and maintain UI and API automation suites
+• Execute functional, regression, and performance test cycles
+• Contribute to automation integration in CI/CD pipelines
+• Support validation of AI-driven features and outputs
+• Improve test stability, coverage, and execution efficiency
+• Collaborate with senior engineers to enhance framework architecture
+• Ensure quality standards across multi-cloud deployments
+Share with someone awesome
+View all job openings
+
+Deccan AI Automation
+AI Backend Engineer
+1-4
+Full-Time
+AI Backend Engineer – AI Systems & Agentic Platforms
+About Deccan AI
+Deccan AI is a high-growth, venture-backed AI model training and evaluation company headquartered in the Bay Area. Founded by alumni of IIT Bombay, IIM Ahmedabad, and ex-Google leaders, we partner with some of the world’s most advanced AI labs and enterprises to build, train, and scale cutting-edge AI systems.
+Backed by $25M in Series A funding, Deccan AI operates at the forefront of Generative AI, working on large-scale model evaluation, agentic workflows, and real-world AI deployment. Our mission is to accelerate the development of reliable, scalable, and production-ready AI systems.
+Role Overview
+We are looking for a Backend Engineer with strong exposure to Generative AI and Agentic systems to join our fast-moving team. This is not a traditional backend role — you will work on building AI-native platforms, designing distributed systems, and owning end-to-end deployment in a zero-hierarchy environment.
+You will have full ownership of systems you build, from architecture design to production deployment.
+Key Responsibilities
+1. Scalable System Design
+Design and build highly scalable backend systems and APIs.
+Architect distributed systems capable of handling high-throughput workloads.
+Write clean, maintainable, and efficient code in Java, Golang, or Python.
+2. AI & Agentic System Development
+Build and integrate Generative AI applications using tools like LangChain and LangGraph.
+Develop and deploy AI Agents and Agentic workflows.
+Work on ML-powered features such as semantic search, recommendation systems, and fraud detection.
+3. End-to-End Ownership
+Own the full development lifecycle — from design to deployment and monitoring.
+Manage deployments using AWS/GCP, Kubernetes, and CI/CD pipelines.
+Ensure system reliability, observability, and performance optimization.
+4. Database & Data Systems
+Work across multiple data systems including:
+Relational databases (Postgres, MySQL)
+NoSQL databases (MongoDB)
+Graph Databases
+Vector Databases for AI applications
+Design efficient data models and optimize query performance.
+5. Platform & Infrastructure
+Build core platform services such as payments, onboarding, and user systems.
+Integrate backend systems with AI pipelines and model-serving infrastructure.
+Work with emerging protocols such as MCP (Model Context Protocol).
+What We’re Looking For
+Strong backend engineering experience (3–8 years preferred).
+Hands-on experience with Generative AI / LLM-based systems.
+Familiarity with:
+LangChain / LangGraph
+AI Agents / Agentic AI frameworks
+Solid understanding of:
+Distributed systems
+API design
+System scalability
+Experience with cloud platforms (AWS/GCP) and containerization (Kubernetes).
+Strong database fundamentals across SQL, NoSQL, and modern data stores.
+Ability to work in fast-paced, ambiguous environments with rapid iteration cycles.
+What Makes This Role Different
+Zero hierarchy: Full ownership and autonomy over your work.
+AI-first engineering: Work at the cutting edge of Generative AI and agentic systems.
+High impact: Build systems that directly power real-world AI applications.
+Fast execution: Same-day iterations and rapid product cycles.
+Strong founding team: Learn from experienced operators and researchers.
+Why Join Deccan AI?
+At Deccan AI, you won’t just build backend systems — you’ll build the infrastructure powering the next generation of AI applications. If you enjoy solving complex engineering problems, working with cutting-edge AI technologies, and owning systems end-to-end, this role is built for you.
+Share with someone awesome
+View all job openingsDeccan AI Automation
+                     ML Researcher – Benchmarks & Evaluation
+                     8 Years
+                     Full-Time
+                     About Deccan AI
+                     Deccan AI is a high-growth, venture-backed AI model training and evaluation company headquartered in the Bay Area. Founded by alumni of IIT Bombay, IIM Ahmedabad, and ex-Google, we partner with the world’s top AI frontier labs including Google DeepMind, Snowflake, and several cutting-edge research groups. We are backed by Prosus Ventures, and our India office is based in Hyderabad.
+                     We’re not just participating in the AI race we’re building the infrastructure that powers it.
+
+                     With 1M+ global experts, advanced automation, and vertically integrated platforms, we deliver the gold-standard data that world-class AI models rely on. The AI data annotation market is exploding set to quadruple by 2032. The opportunity? Massive, and you can help define the future.
+
+                     Job Description:
+                     1. Background
+                     The ML Researcher plays a critical role in keeping the organization at the forefront of AI innovation through deep, end-to-end research. This role is focused on identifying emerging research directions, designing novel AI benchmarks, and creating high-quality evaluation datasets aligned with both cutting-edge research and organizational priorities.
+                     The ML Researcher bridges the gap between theoretical research and practical application by translating insights from the latest AI papers into actionable benchmarks and evaluation frameworks. The role emphasizes deep research, synthesis of academic and industry findings, and the design of solutions that meaningfully advance AI systems—particularly in agent frameworks, machine learning models, and emerging AI paradigms.
+                     2. Purpose of the Role
+                     The primary objective of the ML Researcher is to conduct comprehensive AI research and design novel, scalable, and real-world–relevant benchmarks and evaluation datasets. The role aims to push beyond existing evaluation practices by defining new criteria that better measure the capabilities and limitations of modern AI systems.
+                     3. Key Responsibilities
+                     1. Research & Literature Review
+                     Continuously track the latest AI research, conferences, and publications.
+                     Conduct in-depth literature reviews across emerging AI models, agent frameworks, and evaluation methodologies.
+                     Identify gaps, limitations, and opportunities in existing benchmarks.
+                     Assess current industry benchmarks for relevance to organizational and client goals.
+                     2. Benchmark & Evaluation Design
+                     Propose novel AI benchmarks informed by research insights and industry gaps.
+                     Design evaluation datasets that assess AI systems across both coding and non-coding domains.
+                     Ensure benchmarks and datasets are innovative, scalable, and practically applicable.
+                     Define meaningful evaluation metrics that provide actionable insights into model performance.
+                     3. Documentation & Research Deliverables
+                     Create high-level requirement documents for each benchmark or dataset, covering:
+                     Problem statement and motivation
+                     Design overview and structure
+                     Evaluation metrics and success criteria
+                     Testing and validation guidelines
+                     Ensure documentation is clear, comprehensive, and implementation-ready.
+                     4. Cross-Functional Collaboration
+                     Work closely with the ML Lead, pipeline-focused MLEs, and project managers to align research outputs with organizational priorities.
+                     Collaborate with internal stakeholders to ensure benchmarks meet project goals and industry standards.
+                     Provide feedback and iterative improvements based on implementation outcomes.
+                     5. Continuous Innovation & Iteration
+                     Refine and evolve benchmarks and datasets based on feedback, new research, and emerging use cases.
+                     Propose enhancements to existing evaluation methods, including new metrics or benchmark variations.
+                     Stay actively engaged with the AI research community through conferences, discussions, and ongoing learning.
+                     4. Deliverables
+                     The ML Researcher is expected to produce high-impact, actionable research outputs, including:
+                     1. Benchmark Proposal Documents
+                     Each proposal should include:
+                     Clear problem definition and motivation
+                     Detailed benchmark design and structure
+                     Defined evaluation metrics
+                     Testing and validation guidelines
+                     Explanation of novelty compared to existing benchmarks
+                     2. Evaluation Dataset Designs
+                     Dataset overview, structure, and intended use
+                     (Optional) Data collection, labeling, and cleaning methodology
+                     Evaluation methodology and expected outcomes
+                     Unique or differentiating features of the dataset
+                     3. Research Reports & Whitepapers (Optional)
+                     Periodic summaries of research findings or emerging trends
+                     Internal documentation of best practices and benchmarking insights
+                     4. Feedback & Iteration Reports
+                     Post-implementation assessments of benchmark effectiveness
+                     Recommendations for improvements based on team and client feedback
+                     Iterative updates aligned with new research and usage insights
+                     5. Timeline & Milestones
+                     Weeks 1–2:
+                     Complete initial research and first benchmark + dataset proposal
+                     Present draft documentation for review
+                     Weeks 3–4:
+                     Deliver at least one new benchmark and one evaluation dataset per month
+                     Submit finalized documentation for internal review
+                     Weeks 4–6:
+                     Incorporate feedback and finalize benchmark and dataset proposals
+                     Complete testing and validation guidelines
+                     Ongoing:
+                     Regularly iterate on existing benchmarks
+                     Provide monthly research summaries on emerging AI trends impacting evaluation
+                     6. Expected Output & Impact
+                     Innovative Benchmarks & Datasets: Continuous delivery of novel, high-quality evaluation frameworks.
+                     Strong Documentation: Clear, actionable requirements enabling efficient implementation.
+                     Industry Impact: Contributions that elevate evaluation standards and strengthen the organization’s research credibility.
+                     Client Enablement: Research-driven inputs that support effective, client-facing AI solutions.
+                     7. Seniority & Skillset Requirements
+                     The ideal ML Researcher will have:
+                     Deep expertise in AI/ML domains including agent frameworks, deep learning, NLP, computer vision, and emerging AI systems.
+                     Proven experience designing benchmarks and evaluation datasets from the ground up.
+                     Strong research and analytical skills with the ability to translate papers into practical solutions.
+                     Excellent documentation and communication abilities.
+                     Ability to work independently while collaborating effectively with cross-functional teams.
+
+                     Interview Process:
+                     Round	Focus	What is evaluated
+                     Round 1	Project Deep Dive	Real project experience and technical understanding
+                     Round 2	Execution & Technical Depth	Practical ML/LLM implementation ability
+                     Round 3	Culture & Team Fit	Communication, mindset, and team compatibility
+
+                     Share with someone awesome
+                     View all job openings
+
+                     Deccan AI Automation
+                     Product Designer
+                     3-6
+                     Hyderabad, Hyderabad
+                     Full-Time
+                     Product Designer – Deccan AI
+                     Location: Hyderabad (On-site)
+                     Company: Deccan AI high-growth AI infra startup
+                     About Deccan AI
+                     Deccan AI is a high-growth, venture-backed AI model training and evaluation company headquartered in the Bay Area. Founded by alumni of IIT Bombay, IIM Ahmedabad, and ex-Google, we partner with the world’s top AI frontier labs including Google DeepMind, Snowflake, and several cutting-edge research groups. We are backed by Prosus Ventures, and our India office is based in Hyderabad.
+                     We’re not just participating in the AI race we’re building the infrastructure that powers it.
+
+                     With 1M+ global experts, advanced automation, and vertically integrated platforms, we deliver the gold-standard data that world-class AI models rely on. The AI data annotation market is exploding set to quadruple by 2032 and Deccan AI is currently just 1% of the size of major incumbents. The opportunity? Massive, and you can help define the future.
+
+                     What Sets Us Apart
+                     We operate at the intersection of human expertise and next-gen automation across three flagship platforms:
+                     Databench
+                     A secure, enterprise-grade annotation platform with drag-and-drop customisation, client-side data protection, dedicated deployments, and automated large-scale workflow management.
+                     Expert Network
+                     A global, vetted community powering RLHF, SFT, data/code annotation, SQL generation, multimodal evaluation, and rigorous “agentic” assessments.
+                     RL Gym
+                     A first-of-its-kind reinforcement learning gym where top models and agents are stress-tested and tuned against real-world challenges at scale.
+                     We eliminate annotation backlogs, solve security and compliance complexity, ensure national-scale quality, and enable truly reliable multimodal AI.
+
+                     What It’s Like to Work Here
+                     We’ll be real — Deccan AI isn’t for the faint-hearted.
+                     We move fast. Really fast. Many of our client workflows require same-day turnarounds. We operate without hierarchy, titles, or handholding. We expect ownership, initiative, and the ability to thrive in ambiguity.
+                     In return, you’ll get:
+                     Tremendous learning
+                     Accelerated growth
+                     A high-talent, high-energy team
+                     A mission that’s shaping the future of AI infrastructure
+
+                     Role: Product Designer
+                     We’re looking for a hands-on, creative, systems-thinking Product Designer who can turn abstract concepts into beautifully crafted, user-centric digital products. You’ll play a foundational role in shaping the design language across our platforms — Databench, Expert Network, and RL Gym.
+                     If you love solving complex problems, designing for scale, and bringing clarity to chaos, this is your stage.
+
+                     What You’ll Do
+                     Design intuitive wireframes, prototypes, and production-ready UI for web and mobile.
+                     Collaborate with product managers, engineers, and business teams to define end-to-end product experiences.
+                     Conduct user research, usability testing, and feedback synthesis to drive iterative improvements.
+                     Build scalable design systems that ensure consistency across complex workflows and product suites.
+                     Translate ambiguous requirements into crystal-clear user journeys, personas, and task flows.
+                     Stay ahead of industry trends in UI/UX, emerging design patterns, and tooling.
+                     Bring design thinking into highly technical spaces like RLHF workflows, data annotation UX, and enterprise automation interfaces.
+
+                     What We’re Looking For
+                     Proven experience as a Product Designer / UI/UX Designer with a portfolio showcasing creative reasoning and system thinking.
+                     Mastery of Figma (or Sketch / Adobe XD).
+                     Strong fundamentals in wireframing, prototyping, and user flow design.
+                     Ability to simplify complex workflows into elegant, intuitive interfaces.
+                     Bonus: Basic understanding of HTML/CSS — not mandatory, but helpful.
+
+                     Why Join Deccan AI
+                     You’ll design interfaces used by top global AI labs and Fortune 500 clients.
+                     You’ll shape how the next generation of AI is trained, evaluated, and deployed.
+                     You won’t just make screens — you’ll help define a new category of AI infrastructure.
+                     Share with someone awesome
+                     View all job openings
+
+                     Deccan AI Automation
+                     Technical Content Manager
+                     2+ Years
+                     Full-Time
+                     About Us
+                     Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+
+                     What it is like to work @ Deccan
+                     To be honest, our workplace is not for the faint-hearted. We work hard, We work fast (many of our clients require same day turnarounds for their complex data needs). We like those who take ownership, roll up their sleeves and do. We like those who thrive in ambiguity and who can operate without titles / hierarchies.But what you will find: tremendous learning, tremendous growth, and a very motivated set of colleagues who are also fun to be around.
+
+                     About Role
+                     As an Technical Content Manager, you will lead the strategy, design, and execution of assessment programs that measure and improve learner outcomes. This role combines assessment expertise, project management, SME collaboration, and analytics to ensure high-quality, scalable, and effective assessments across learning programs.
+
+                     Key Responsibilities
+                     Assessment Strategy & Planning
+                     Define and drive end-to-end assessment strategy aligned with learning objectives and business goals.
+                     Plan and manage assessment roadmaps across multiple programs, ensuring timely and high-quality delivery.
+                     Assessment Design & Development
+                     Oversee the creation of assessments, quizzes, tests, and evaluation frameworks that accurately measure learner proficiency.
+                     Ensure assessments are valid, reliable, and aligned with defined skill outcomes.
+                     Skill Matrix & Outcome Mapping
+                     Lead the development and continuous refinement of learner skill matrices.
+                     Map assessments to skills and learning outcomes, and validate effectiveness through data-driven testing.
+                     SME Sourcing & Management (Must-Have)
+                     Proactively headhunt Subject Matter Experts (SMEs) via LinkedIn and other platforms.
+                     Onboard, manage, and collaborate with SMEs to ensure assessment quality, relevance, and consistency.
+                     Assessment Operations & Project Management
+                     Manage assessment workflows, timelines, dependencies, and stakeholder coordination.
+                     Ensure smooth execution across design, review, testing, and deployment phases.
+                     Analytics & Continuous Improvement
+                     Track assessment performance metrics and learner outcomes.
+                     Use insights to iterate on assessment design and improve learning impact.
+                     Competitive & Market Analysis
+                     Research and analyze competitor assessment approaches and industry best practices.
+                     Recommend improvements to stay ahead of EdTech assessment trends.
+                     Community & Stakeholder Engagement
+                     Collaborate with internal teams, SMEs, and learning communities to drive engagement and alignment.
+
+                     Must-Have Requirements
+                     2–5 years of experience in assessment design, project management, content operations, or EdTech roles.
+                     Hands-on experience in headhunting SMEs on LinkedIn and managing expert contributors.
+                     Strong project management skills with the ability to manage multiple assessment initiatives simultaneously.
+                     Experience creating and managing assessments aligned to learning outcomes.
+                     Excellent communication, stakeholder management, and coordination skills.
+                     Strong analytical mindset with attention to detail.
+
+                     Good-to-Have Qualifications
+                     Proficiency in assessment tool design and psychometric analysis.
+                     Proven experience working with Item Response Theory (IRT PRO).
+                     Experience leading assessment initiatives focused on measuring and improving student learning outcomes.
+                     Familiarity with LMS platforms, assessment tools, or EdTech products.
+                     Exposure to data-driven evaluation and validation of assessments.
+                     Share with someone awesome
+                     View all job openings
+
+                      url
+                     AI Marketer/DevRel at Deccan AI
+                     In Office (Mountain View, CA) | Remote (International)
+                     Full-time
+                     deccan.ai
+                     View all open roles
+                     About Us
+                     Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+
+                     About the Role
+
+                     We’re looking for an AI Marketer / DevRel who can bridge the gap between product, community, and storytelling.
+                     You’ll be the voice of our brand within the AI and developer ecosystem — crafting narratives, demos, and community programs that inspire builders and showcase what’s possible with our technology.
+
+                     This role blends growth marketing, content strategy, and developer advocacy, and is ideal for someone who can write code and tell a story.
+
+                     What You’ll Do
+                     Build awareness and adoption through technical content, tutorials, and campaigns.
+
+                     Represent the brand across social, community, and event platforms (Twitter/X, LinkedIn, Discord, GitHub, conferences).
+
+                     Create AI product demos, case studies, and experiments that showcase real-world use cases.
+
+                     Partner with engineering and product teams to translate new releases into engaging developer stories.
+
+                     Foster and grow our developer and AI research community through online and offline initiatives.
+
+                     Experiment with data-led marketing, A/B testing, and content performance analytics.
+
+                     Stay on top of AI trends and use them to shape thought-leadership content and brand positioning.
+
+                     What You’ll Bring
+                     2–6 years of experience in developer relations, technical marketing, or growth content.
+
+                     Ability to communicate complex AI or ML concepts with clarity and creativity.
+
+                     Hands-on familiarity with AI tools, APIs, and model workflows (e.g., OpenAI, Hugging Face, LangChain, etc.).
+
+                     Strong storytelling, content creation, and public speaking skills.
+
+                     Experience building audience or community engagement in the developer ecosystem.
+
+                     Bonus: ability to code in Python/JS and build quick technical demos or integrations.
+
+                     Apply
+                     First Name *
+
+                     Last Name *
+
+                     Email *
+
+                     LinkedIn Profile URL
+
+                     Phone Number *
+
+                     Resume *
+                     Drag and drop files or browse computer
+                     (PDF only, 5 MB maximum)
+                     Auto-fill candidate info from their resume
+                     Apply
+                     Jobs powered by
+                     Dover Logo
+                     Deccan AI may use AI tools to help with this application. Learn more.
+
+                      url
+                     BizOps Lead/Founder's Office/ Chief of Staff at Deccan AI
+                     In Office (Mountain View, CA) | Remote (International)
+                     Full-time
+                     deccan.ai
+                     View all open roles
+                     Job Title: BizOps Lead/Founder's Office/ Chief of Staff
+                     📍 Location: Bay Area
+                     💼 Employment Type: Full-Time
+
+                     About the Role
+                     We are seeking a strategic, execution-focused BizOps Lead/Founder's Office/ Chief of Staff to work directly with the CEO and executive team to help scale our operations, drive critical initiatives, and ensure alignment across functions. This is a high-impact role at the center of company decision-making, ideal for someone who thrives in fast-paced, high-growth environments.
+
+                     You will act as a force multiplier for leadership—driving clarity, efficiency, and execution across the business.
+
+                     What You’ll Do
+                     Serve as a trusted advisor and thought partner to the CEO, helping prioritize and manage strategic initiatives.
+
+                     Coordinate cross-functional programs, monitor OKRs, and ensure follow-through on company priorities.
+
+                     Act as a proxy in meetings when necessary, ensuring alignment and effective communication across the org.
+
+                     Prepare board decks, investor updates, and strategic planning documents.
+
+                     Identify and resolve bottlenecks in operations, product, GTM, and other critical functions.
+
+                     Lead special projects and initiatives that don’t clearly fall under a single department.
+
+                     Support internal communications and help shape company culture as we scale.
+
+                     What We’re Looking For
+                     4+ years of relevant experience in consulting, strategy, operations, or fast-growth tech companies.
+
+                     Experience supporting C-level executives or operating in a Chief of Staff, BizOps, or Strategy role.
+
+                     Exceptional project management and organizational skills; thrives in ambiguity and fast-changing priorities.
+
+                     Strong analytical mindset and ability to distill complex ideas into actionable insights.
+
+                     Excellent communication skills - written, verbal, and interpersonal - with executive presence.
+
+                     Preferred Qualifications
+                     Experience in venture-backed startups, particularly in tech, SaaS, AI/ML, or fintech.
+
+                     Familiarity with tools like Notion, Slack, Airtable, Asana, Google Workspace, and financial modeling software.
+
+                     Apply
+                     First Name *
+
+                     Last Name *
+
+                     Email *
+
+                     LinkedIn Profile URL
+
+                     Phone Number *
+
+                     Resume *
+                     Drag and drop files or browse computer
+                     (PDF only, 5 MB maximum)
+                     Auto-fill candidate info from their resume
+                     Apply
+                     Jobs powered by
+                     Dover Logo
+                     Deccan AI may use AI tools to help with this application. Learn more. url
+                                                                                          ML Engineer - Robotics at Deccan AI
+                                                                                          In Office (Mountain View, CA)
+                                                                                          Full-time
+                                                                                          deccan.ai
+                                                                                          View all open roles
+                                                                                          About Us
+
+                                                                                          Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+
+                                                                                          About the Role
+
+                                                                                          We’re looking for an ML Engineer – Robotics to design, train, and deploy intelligent models that power autonomous systems. You’ll work at the intersection of machine learning, control systems, and real-world robotics, helping to build perception, planning, and decision-making pipelines that make machines truly adaptive.
+
+                                                                                          This role is ideal for someone who loves solving hard, interdisciplinary problems — combining data-driven learning with real-world constraints.
+
+                                                                                          What You’ll Do
+                                                                                          Develop and optimize ML models for perception, motion planning, and control.
+
+                                                                                          Build computer vision and sensor fusion systems using camera, LiDAR, and IMU data.
+
+                                                                                          Integrate learning-based models with robotics software stacks (ROS/ROS2).
+
+                                                                                          Design pipelines for data collection, simulation, and reinforcement learning.
+
+                                                                                          Collaborate with robotics and hardware engineers to deploy models in live environments.
+
+                                                                                          Continuously evaluate model performance and robustness across diverse scenarios.
+
+                                                                                          What You’ll Bring
+                                                                                          3–8 years of experience in Machine Learning, Robotics, or Computer Vision.
+
+                                                                                          Proficiency in Python, C++, and frameworks such as PyTorch / TensorFlow.
+
+                                                                                          Strong understanding of robotics concepts — localization, SLAM, control systems, or sensor fusion.
+
+                                                                                          Experience with simulation environments (Gazebo, Isaac Sim, CARLA, Mujoco, or PyBullet).
+
+                                                                                          Familiarity with reinforcement learning, imitation learning, or adaptive control techniques.
+
+                                                                                          Solid grasp of deploying ML models in real-time or embedded environments.
+
+                                                                                          Curiosity, grit, and passion for pushing the boundaries of embodied intelligence.
+
+                                                                                          Apply
+                                                                                          First Name *
+
+                                                                                          Last Name *
+
+                                                                                          Email *
+
+                                                                                          LinkedIn Profile URL
+
+                                                                                          Phone Number
+
+                                                                                          Resume *
+                                                                                          Drag and drop files or browse computer
+                                                                                          (PDF only, 5 MB maximum)
+                                                                                          Auto-fill candidate info from their resume
+                                                                                          Apply
+                                                                                          Jobs powered by
+                                                                                          Dover Logo
+                                                                                          Deccan AI may use AI tools to help with this application. Learn more. url
+                                                                                                                                                               Founding Engineer - ML Demand Generation at Deccan AI
+                                                                                                                                                               In Office (Mountain View, CA)
+                                                                                                                                                               Full-time
+                                                                                                                                                               deccan.ai
+                                                                                                                                                               View all open roles
+                                                                                                                                                               mouAbout Us
+
+                                                                                                                                                               Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+
+                                                                                                                                                               About the Role
+
+                                                                                                                                                               We’re looking for a Founding ML Engineer focused on Demand Generation — someone who can blend data science, machine learning, and growth strategy to drive user acquisition and engagement through intelligent systems.
+
+                                                                                                                                                               You’ll build AI-driven pipelines that power lead generation, personalization, and performance marketing — helping scale how we reach, convert, and retain our user base. Think of it as engineering meets growth, where models create measurable impact on demand.
+
+                                                                                                                                                               What You’ll Do
+                                                                                                                                                               Build ML models that optimize lead scoring, conversion prediction, and campaign performance.
+
+                                                                                                                                                               Automate demand generation workflows — from audience segmentation to personalized outreach.
+
+                                                                                                                                                               Design data pipelines for behavioral analytics, targeting, and experimentation.
+
+                                                                                                                                                               Collaborate with marketing and product teams to translate growth goals into measurable ML solutions.
+
+                                                                                                                                                               Experiment with LLMs, recommendation systems, and generative AI for content and outreach.
+
+                                                                                                                                                               Establish data-driven frameworks for channel optimization and ROI tracking.
+
+                                                                                                                                                               What You’ll Bring
+                                                                                                                                                               3–7 years of experience in ML engineering, data science, or growth analytics.
+
+                                                                                                                                                               Strong command of Python, PyTorch / TensorFlow, and ML pipelines.
+
+                                                                                                                                                               Proven experience with data-driven growth systems — user modeling, scoring, recommendation, or automation.
+
+                                                                                                                                                               Understanding of marketing tech stacks (HubSpot, Salesforce, Meta/Google Ads APIs, etc.) is a plus.
+
+                                                                                                                                                               A builder’s mindset — you move fast, experiment often, and own measurable impact.
+
+                                                                                                                                                               Curiosity for how AI can drive business outcomes beyond traditional ML boundaries.
+
+                                                                                                                                                               Apply
+                                                                                                                                                               First Name *
+
+                                                                                                                                                               Last Name *
+
+                                                                                                                                                               Email *
+
+                                                                                                                                                               LinkedIn Profile URL
+
+                                                                                                                                                               Phone Number *
+
+                                                                                                                                                               Resume *
+                                                                                                                                                               Drag and drop files or browse computer
+                                                                                                                                                               (PDF only, 5 MB maximum)
+                                                                                                                                                               Auto-fill candidate info from their resume
+                                                                                                                                                               Apply
+                                                                                                                                                               Jobs powered by
+                                                                                                                                                               Dover Logo
+                                                                                                                                                               Deccan AI may use AI tools to help with this application. Learn more.
+
+                                                                                                                                                               Deccan AI Automation
+                                                                                                                                                               Program Manager
+                                                                                                                                                               3+ Years
+                                                                                                                                                               Hyderabad
+                                                                                                                                                               Full-Time
+                                                                                                                                                               Job Title: Program Manager
+                                                                                                                                                               Location: Hyderabad
+                                                                                                                                                               About Us:
+                                                                                                                                                               Deccan AI, founded by IIT Bombay and IIM Ahmedabad alumni, specializes in LLM model development and AI-first scaled operations. Based in SF and Hyderabad, our mission is to create AI for Good, driving innovation with positive societal impact.
+                                                                                                                                                               Job Summary:
+                                                                                                                                                               We are seeking a results-oriented Project/Program Manager to oversee and drive the successful completion of projects. You will manage teams, ensure projects stay within scope, timeline, and budget, and maintain effective communication with stakeholders.
+                                                                                                                                                               Key Responsibilities:
+                                                                                                                                                               Initiating 0-to-1 projects for the clients!
+                                                                                                                                                               Budget & Resource Management:
+                                                                                                                                                               Monitor and control project budgets, ensuring efficient resource allocation.
+                                                                                                                                                               Team Management:
+                                                                                                                                                               Lead and guide project teams, ensuring clarity in roles and responsibilities.
+                                                                                                                                                               Stakeholder Communication:
+                                                                                                                                                               Serve as the main point of contact, providing updates and managing client expectations.
+                                                                                                                                                               Risk & Issue Management:
+                                                                                                                                                               Identify risks, develop mitigation strategies, and resolve issues promptly.
+                                                                                                                                                               Quality Control:
+                                                                                                                                                               Ensure project deliverables meet established quality standards.
+                                                                                                                                                               Project Documentation:
+                                                                                                                                                               Maintain accurate project documentation, including schedules, reports, and post-project evaluations.
+                                                                                                                                                               Requirements:
+                                                                                                                                                               3+ years of experience in new initiatives of start up.
+                                                                                                                                                               Strong leadership, organizational, and communication skills.
+
+                                                                                                                                                               Share with someone awesome
+                                                                                                                                                               View all job openingsDeccan AI Automation
+                                                                                                                                                                                    Technical Trainer
+                                                                                                                                                                                    2+ Years
+                                                                                                                                                                                    Hyderabad
+                                                                                                                                                                                    Full-Time
+                                                                                                                                                                                    Job Title: Technical Trainer
+                                                                                                                                                                                    Experience: 2+ years
+
+                                                                                                                                                                                    About Deccan AI
+                                                                                                                                                                                    Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+
+                                                                                                                                                                                    What it is like to work @ Deccan
+                                                                                                                                                                                    To be honest, our workplace is not for the faint-hearted. We work hard (usually 6 days a week - from the office). We work fast (many of our clients require same day turnarounds for their complex data needs). We like those who take ownership, roll up their sleeves and do. We like those who thrive in ambiguity and who can operate without titles / hierarchies.But what you will find: tremendous learning, tremendous growth, and a very motivated set of colleagues who are also fun to be around.
+
+                                                                                                                                                                                    About the Role
+                                                                                                                                                                                    We are looking for a technically strong and engaging Technical Trainer who can design and deliver effective training programs for our data annotation teams. The ideal candidate has a developer or QA background, strong programming knowledge, and a knack for breaking down complex technical concepts into simple, practical learning experiences.
+                                                                                                                                                                                    Key Responsibilities
+                                                                                                                                                                                    Create engaging, structured training content and conduct technical sessions for new and existing data annotators.
+                                                                                                                                                                                    Evaluate the quality and generality of submitted tests.
+                                                                                                                                                                                    Collaborate with QC teams to benchmark model performance.
+                                                                                                                                                                                    Develop training modules on annotation tools, coding standards, debugging, and data handling best practices.
+                                                                                                                                                                                    Conduct quality checks on annotated data to ensure adherence to guidelines and provide feedback for improvement.
+                                                                                                                                                                                    Maintain and analyze training and performance data using Excel or other tools to monitor annotator progress and skill growth.
+                                                                                                                                                                                    Partner with QA and Developer teams to update training materials based on project needs and annotation feedback loops.
+                                                                                                                                                                                    Collaborate with QC teams to benchmark model performance on annotation tasks, helping to assess problem difficulty
+
+                                                                                                                                                                                    ﻿Required Skills & Qualifications
+                                                                                                                                                                                    Strong understanding of Python, SQL, Java, and JavaScript.
+                                                                                                                                                                                    Experience with test case evaluation, debugging, and code quality assessment (preferably someone who has done PR reviews for production ready code).
+                                                                                                                                                                                    Minimum 2 years in QA or Developer roles.
+                                                                                                                                                                                    Prior exposure to mentoring or team training is preferred.
+                                                                                                                                                                                    Excellent verbal and written communication skills with the ability to articulate technical ideas clearly.
+                                                                                                                                                                                    Comfortable managing performance tracking sheets and Excel-based dashboards.
+                                                                                                                                                                                    Experience with test case evaluation, debugging, and code quality assessment (preferably someone who has done PR reviews for production ready code).
+
+                                                                                                                                                                                    Good to Have
+                                                                                                                                                                                    Experience working in a data labeling, ML training data, or AI annotation environment.
+                                                                                                                                                                                    Familiarity with ML model data pipelines and annotation quality parameters.
+
+                                                                                                                                                                                    Why Join Us
+                                                                                                                                                                                    You’ll play a key role in shaping the technical growth of our annotator teams, ensuring that the quality of training data directly impacts the performance of AI models used worldwide.
+                                                                                                                                                                                    Share with someone awesome
+                                                                                                                                                                                    View all job openingsDeccan AI Automation
+                                                                                                                                                                                                         Marketing Manager
+                                                                                                                                                                                                         3-5
+                                                                                                                                                                                                         Hyderabad
+                                                                                                                                                                                                         Full-Time
+                                                                                                                                                                                                         About Us
+                                                                                                                                                                                                         Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+
+                                                                                                                                                                                                         What it is like to work @ Deccan
+                                                                                                                                                                                                         To be honest, our workplace is not for the faint-hearted. We work fast (many of our clients require same day turnarounds for their complex data needs). We like those who take ownership, roll up their sleeves and do. We like those who thrive in ambiguity and who can operate without titles / hierarchies. But what you will find: tremendous learning, tremendous growth, and a very motivated set of colleagues who are also fun to be around.
+
+                                                                                                                                                                                                         ﻿The Marketing Manager is a strategic role focused on driving the expansion and scalability of Deccan AI’s freelancer and contractor network. The ideal candidate will possess strong organizational, analytical, and communication skills, thriving in a dynamic and fast-paced environment. You will be responsible for leading and executing channel marketing, growth marketing initiatives, and campus partnerships to attract top-tier freelance talent, contractors, and vendors. Additionally, you will experiment with innovative approaches to recruitment and retention, leveraging data-driven strategies to drive business growth and achieve ambitious scaling objectives.
+                                                                                                                                                                                                         Key Responsibilities
+                                                                                                                                                                                                         Channel Marketing & Growth Strategies:
+                                                                                                                                                                                                         Design and implement marketing campaigns targeting freelancers and contractors through multiple channels, including digital platforms, social media, and campus outreach.
+                                                                                                                                                                                                         Talent Acquisition & Campus Partnerships:
+                                                                                                                                                                                                         Build and nurture strategic campus partnerships to develop a pipeline of emerging talent while cultivating relationships with universities and educational institutions.
+                                                                                                                                                                                                         Organic Growth Channels (OGC):
+                                                                                                                                                                                                         Develop and manage community-driven growth initiatives on platforms like Reddit and Discord.
+                                                                                                                                                                                                         Engage in relevant Reddit communities to drive awareness and attract quality freelance talent.
+                                                                                                                                                                                                         Build and manage an active Discord community to foster engagement, learning, and retention among freelancers and contributors.
+                                                                                                                                                                                                         Experiment with organic strategies to strengthen Soul AI’s presence in relevant ecosystems.
+                                                                                                                                                                                                         Engage in relevant Reddit communities to drive awareness and attract quality freelance talent.
+                                                                                                                                                                                                         Build and manage an active Discord community to foster engagement, learning, and retention among freelancers and contributors.
+                                                                                                                                                                                                         Experiment with organic strategies to strengthen Soul AI’s presence in relevant ecosystems.
+                                                                                                                                                                                                         Online Reputation Management (ORM):
+                                                                                                                                                                                                         Own and manage Soul AI’s online reputation across Google, Reddit, Glassdoor, and AmbitionBox.
+                                                                                                                                                                                                         Monitor and respond to reviews and discussions proactively.
+                                                                                                                                                                                                         Implement reputation-building initiatives and narrative management strategies to position Soul AI as a top choice for freelancers and professionals.
+                                                                                                                                                                                                         Track sentiment, report trends, and collaborate with internal teams to address recurring themes.
+                                                                                                                                                                                                         Monitor and respond to reviews and discussions proactively.
+                                                                                                                                                                                                         Implement reputation-building initiatives and narrative management strategies to position Soul AI as a top choice for freelancers and professionals.
+                                                                                                                                                                                                         Track sentiment, report trends, and collaborate with internal teams to address recurring themes.
+                                                                                                                                                                                                         Experimentation & Optimization:
+                                                                                                                                                                                                         Develop and test hypotheses for attracting high-quality leads using innovative growth marketing tactics. Continuously iterate and optimize strategies for better results.
+                                                                                                                                                                                                         Scalability & Execution:
+                                                                                                                                                                                                         Scale successful campaigns and partnerships into larger initiatives, driving substantial growth across freelance categories.
+                                                                                                                                                                                                         Data-Driven Insights:
+                                                                                                                                                                                                         Track and analyze the performance of growth initiatives, providing insights and recommendations for improvement based on performance data and market trends.
+                                                                                                                                                                                                         Collaboration & Coordination:
+                                                                                                                                                                                                         Work closely with cross-functional teams including marketing, recruitment, and product to ensure cohesive messaging and aligned execution toward company growth goals.
+                                                                                                                                                                                                         Channel Marketing & Growth Strategies:
+                                                                                                                                                                                                         Design and implement marketing campaigns targeting freelancers and contractors through multiple channels, including digital platforms, social media, and campus outreach.
+                                                                                                                                                                                                         Talent Acquisition & Campus Partnerships:
+                                                                                                                                                                                                         Build and nurture strategic campus partnerships to develop a pipeline of emerging talent while cultivating relationships with universities and educational institutions.
+                                                                                                                                                                                                         Organic Growth Channels (OGC):
+                                                                                                                                                                                                         Develop and manage community-driven growth initiatives on platforms like Reddit and Discord.
+                                                                                                                                                                                                         Engage in relevant Reddit communities to drive awareness and attract quality freelance talent.
+                                                                                                                                                                                                         Build and manage an active Discord community to foster engagement, learning, and retention among freelancers and contributors.
+                                                                                                                                                                                                         Experiment with organic strategies to strengthen Soul AI’s presence in relevant ecosystems.
+                                                                                                                                                                                                         Online Reputation Management (ORM):
+                                                                                                                                                                                                         Own and manage Soul AI’s online reputation across Google, Reddit, Glassdoor, and AmbitionBox.
+                                                                                                                                                                                                         Monitor and respond to reviews and discussions proactively.
+                                                                                                                                                                                                         Implement reputation-building initiatives and narrative management strategies to position Soul AI as a top choice for freelancers and professionals.
+                                                                                                                                                                                                         Track sentiment, report trends, and collaborate with internal teams to address recurring themes.
+                                                                                                                                                                                                         Experimentation & Optimization:
+                                                                                                                                                                                                         Develop and test hypotheses for attracting high-quality leads using innovative growth marketing tactics. Continuously iterate and optimize strategies for better results.
+                                                                                                                                                                                                         Scalability & Execution:
+                                                                                                                                                                                                         Scale successful campaigns and partnerships into larger initiatives, driving substantial growth across freelance categories.
+                                                                                                                                                                                                         Data-Driven Insights:
+                                                                                                                                                                                                         Track and analyze the performance of growth initiatives, providing insights and recommendations for improvement based on performance data and market trends.
+                                                                                                                                                                                                         Collaboration & Coordination:
+                                                                                                                                                                                                         Work closely with cross-functional teams including marketing, recruitment, and product to ensure cohesive messaging and aligned execution toward company growth goals.
+                                                                                                                                                                                                         Requirements
+                                                                                                                                                                                                         Proven experience in growth marketing, channel marketing, and ORM, ideally within a fast-paced startup or scale-up environment.
+                                                                                                                                                                                                         Familiarity with freelancer networks, contractor ecosystems, and talent acquisition strategies.
+                                                                                                                                                                                                         Experience managing Reddit, Discord, and ORM channels is a strong plus.
+                                                                                                                                                                                                         Strong communication and organizational skills, with the ability to handle multiple projects in a fast-changing environment.
+                                                                                                                                                                                                         Analytical mindset with proficiency in interpreting data and applying insights to drive measurable outcomes.
+                                                                                                                                                                                                         High agency, proactive problem-solving, and a strong bias for execution.
+
+                                                                                                                                                                                                         Share with someone awesome
+                                                                                                                                                                                                         View all job openingsDeccan AI Automation
+                                                                                                                                                                                                                              Fulfilment Lead
+                                                                                                                                                                                                                              8+ Years
+                                                                                                                                                                                                                              Hyderabad
+                                                                                                                                                                                                                              Full-Time
+                                                                                                                                                                                                                              About Us
+                                                                                                                                                                                                                              Deccan AI is a model training and eval startup headquartered in the Bay Area. We are founded by IIT Bombay, IIM Ahmedabad and ex-Google alumni, and work with some of the top AI frontier labs in the world, e.g. Google Deepmind, Snowflake, and many more. We are backed by Prosus Ventures, and our India delivery office is in Hyderabad. Most of our roles are on-site i.e. Bay Area / Hyderabad.
+                                                                                                                                                                                                                              What it is like to work @ Deccan
+                                                                                                                                                                                                                              To be honest, our workplace is not for the faint-hearted. We work fast (many of our clients require same day turnarounds for their complex data needs). We like those who take ownership, roll up their sleeves and do. We like those who thrive in ambiguity and who can operate without titles / hierarchies. But what you will find: tremendous learning, tremendous growth, and a very motivated set of colleagues who are also fun to be around.
+                                                                                                                                                                                                                              We are seeking an experienced and driven Fulfilment Lead to lead and scale our supply function. The ideal candidate will bring a strong general management background combined with startup experience to build and execute supply strategies that drive operational excellence and business growth.
+                                                                                                                                                                                                                              Key Qualifications and Experience:
+                                                                                                                                                                                                                              Minimum 8 years of general management experience with proven leadership at a senior level
+                                                                                                                                                                                                                              Prior startup experience is essential, with a track record of thriving in fast-paced, high-growth environments
+                                                                                                                                                                                                                              Demonstrated experience in leading mid-sized teams of 10 or more people effectively
+                                                                                                                                                                                                                              Top-tier educational credentials, preferably from IITs or equivalent institutions
+                                                                                                                                                                                                                              Strong problem-solving skills; experience in management consulting is a strong plus
+                                                                                                                                                                                                                              A hardcore executor mindset, owning end-to-end responsibility for the supply function
+                                                                                                                                                                                                                              Willingness and ability to work long hours dedicated to building and scaling the function
+                                                                                                                                                                                                                              Responsibilities:
+                                                                                                                                                                                                                              Lead the Fulfilment team and own the overall supply chain, procurement, and vendor management processes
+                                                                                                                                                                                                                              Develop and implement strategies to ensure reliable, cost-effective supply aligned with business goals
+                                                                                                                                                                                                                              Collaborate cross-functionally with product, operations, and finance teams to optimize supply metrics
+                                                                                                                                                                                                                              Drive continuous process improvements and operational efficiencies in supply management
+                                                                                                                                                                                                                              Build, mentor, and grow a high-performing supply team that can meet the demands of rapid scale
+                                                                                                                                                                                                                              This role demands passion, resilience, and exceptional execution skills to lead the supply function through critical growth phases and operational challenges. If you are a decisive leader with a startup mindset and a hunger for building impactful functions, we would like to hear from you.
+                                                                                                                                                                                                                              Share with someone awesome
+                                                                                                                                                                                                                              View all job openingsDeccan AI Automation
+                                                                                                                                                                                                                                                   Founder's Office
+                                                                                                                                                                                                                                                   3-6
+                                                                                                                                                                                                                                                   Full-Time
+                                                                                                                                                                                                                                                   Job Description: Founder’s Office
+                                                                                                                                                                                                                                                   Role Overview
+                                                                                                                                                                                                                                                   We are seeking a dynamic Founder’s Office professional with 3-6 years of experience from top-tier consulting or venture capital backgrounds, preferably with prior startup experience. This high-impact role works closely with the founders to lead strategic initiatives, drive growth projects, and support critical decision-making in a fast-paced, scaling environment.
+                                                                                                                                                                                                                                                   Key Responsibilities
+                                                                                                                                                                                                                                                   Act as a trusted advisor and strategic partner to the founders.
+                                                                                                                                                                                                                                                   Lead key projects across business strategy, fundraising, partnerships, and product launches.
+                                                                                                                                                                                                                                                   Conduct market research, opportunity assessments, and data-driven business analysis.
+                                                                                                                                                                                                                                                   Collaborate cross-functionally to align teams and streamline execution.
+                                                                                                                                                                                                                                                   Help define and track company-wide goals (OKRs) and operational priorities.
+                                                                                                                                                                                                                                                   Prepare presentations and materials for board meetings and investors.
+                                                                                                                                                                                                                                                   Solve complex problems with agility and resourcefulness in a startup setting.
+
+                                                                                                                                                                                                                                                   Required Qualifications
+                                                                                                                                                                                                                                                   3 to 6 years experience in management consulting or venture capital.
+                                                                                                                                                                                                                                                   Prior hands-on startup or entrepreneurial experience preferred.
+                                                                                                                                                                                                                                                   Strong analytical and problem-solving capabilities.
+                                                                                                                                                                                                                                                   Excellent communication and stakeholder management skills.
+                                                                                                                                                                                                                                                   Demonstrated ability to manage multiple projects and influence senior leaders.
+                                                                                                                                                                                                                                                   Bachelor’s or Master’s degree; MBA is a plus.
+
+                                                                                                                                                                                                                                                   Personal Attributes
+                                                                                                                                                                                                                                                   Entrepreneurial mindset with a bias for action.
+                                                                                                                                                                                                                                                   Comfortable working in ambiguity and fast-changing environments.
+                                                                                                                                                                                                                                                   High integrity, discretion, and ownership mentality.
+                                                                                                                                                                                                                                                   Collaborative, proactive, and resilient under pressure.
+                                                                                                                                                                                                                                                   This role offers a unique opportunity to work directly with founders, influence key strategic decisions, and accelerate your professional growth in an innovative, high-growth company.
+
+                                                                                                                                                                                                                                                   Share with someone awesome
+                                                                                                                                                                                                                                                   View all job openingsDeccan AI Automation
+                                                                                                                                                                                                                                                                        Revenue Operations (RevOps) Specialist
+                                                                                                                                                                                                                                                                        3+ Years
+                                                                                                                                                                                                                                                                        Hyderabad
+                                                                                                                                                                                                                                                                        Full-Time
+                                                                                                                                                                                                                                                                        Revenue Operations (RevOps) Specialist
+                                                                                                                                                                                                                                                                        Location: Hyderabad / Remote
+                                                                                                                                                                                                                                                                        About Deccan AI
+                                                                                                                                                                                                                                                                        Deccan AI helps push the boundaries of advanced AI models across reasoning, agentic capabilities, STEM, coding, multimodality, and more. We support leading companies like Google and Snowflake by delivering bespoke model development, training, and evaluation solution
+                                                                                                                                                                                                                                                                        s.Deccan AI is growing faster than ever—we’re scaling our operations, expanding our footprint in the AI space, and working on frontier ML problems with the world’s most influential companies. This is a unique opportunity to join at a pivotal stage, make real impact from day one, and grow rapidly alongside the compan
+                                                                                                                                                                                                                                                                        y.If you thrive in fast-paced environments, love solving operational challenges, and want your work to directly influence growth, this role is for you.
+                                                                                                                                                                                                                                                                        Role Overview.
+                                                                                                                                                                                                                                                                        We’re looking for a Revenue Operations (RevOps) Specialist to drive operational efficiency, streamline our go-to-market (GTM) motion, and enable data-driven decision-making across the sales funnel. You will play a critical role in aligning systems, processes, and performance metrics to help the GTM team scale with precision.
+                                                                                                                                                                                                                                                                        Key Responsibilities.
+                                                                                                                                                                                                                                                                        Build and Optimize RevOps Infrastructure
+                                                                                                                                                                                                                                                                        tureDesign and manage end-to-end revenue operations systems across CRM (e.g., HubSpot, Apollo etc.), automations, and reporting tools.
+                                                                                                                                                                                                                                                                        Sales Enablement & Process Improvement
+                                                                                                                                                                                                                                                                        Partner with the Sales & Growth teams to refine pipeline workflows, lead routing, and performance tracking.
+                                                                                                                                                                                                                                                                        Data & Reporting
+                                                                                                                                                                                                                                                                        Build dashboards and reporting frameworks for key GTM metrics to empower team with real-time insights.
+                                                                                                                                                                                                                                                                        Cross-functional Alignment
+                                                                                                                                                                                                                                                                        Facilitate alignment across Marketing, Sales, Customer Success, and Finance teams to ensure GTM teams work toward shared goals and insights.
+                                                                                                                                                                                                                                                                        Revenue Tech Stack Ownership
+                                                                                                                                                                                                                                                                        Evaluate and implement tools to support scalable RevOps systems; manage integrations and data hygiene across platforms.
+                                                                                                                                                                                                                                                                        AI led Automations: Partner with sales teams to design and execute GTM campaigns / workflows and automations with the help of latest AI tools.
+                                                                                                                                                                                                                                                                        Requirements
+                                                                                                                                                                                                                                                                        2–4 years of experience in Revenue Operations, Sales Ops, or GTM Strategy at a high-growth SaaS or AI-focused startup.
+                                                                                                                                                                                                                                                                        Deep familiarity with GTM tooling (e.g., HubSpot, Apollo, Clay, Zapier, etc.)
+                                                                                                                                                                                                                                                                        Strong analytical and problem-solving skills; fluent in Excel/Sheets, SQL is a plus.
+                                                                                                                                                                                                                                                                        Ability to work cross-functionally and influence without authority.
+                                                                                                                                                                                                                                                                        Bias for action and a passion for operational excellence.
+                                                                                                                                                                                                                                                                        Share with someone awesome
+                                                                                                                                                                                                                                                                        View all job openings

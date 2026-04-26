@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Talent Scout Agent
 
-## Getting Started
+An end-to-end AI recruiter assistant that:
 
-First, run the development server:
+1. Parses a job description into structured hiring requirements.
+2. Discovers and matches top candidates with explainable scoring.
+3. Evaluates candidate interest using AI-first reasoning.
+4. Ranks shortlist by `matchScore`, `interestScore`, and `finalScore`.
+5. Generates personalized outreach for each candidate.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Architecture
+
+```text
+Recruiter UI (Next.js App Router)
+		|
+		v
+API Routes (/api/orchestrate + modular routes)
+		|
+		v
+Agent Orchestrator
+  |- JD Parser Agent
+  |- Talent Search Agent
+  |- Interest Agent
+  |- Ranking Agent
+  |- Recruiter Copilot Agent
+		|
+		v
+Detailed Candidate Store (synthetic + optional user input)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Groq Chat Completions API (optional, with deterministic fallback)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Key Features
 
-## Learn More
+- **End-to-end pipeline:** `/api/orchestrate`
+- **Modular APIs:** `/api/parse-jd`, `/api/search-candidates`, `/api/evaluate-interest`, `/api/rank`
+- **Detailed candidate profiles:** name, college, degree, passout year, role history, certifications, skills, summary
+- **Explainability layer:** skill matches, missing skills, location and experience fit
+- **Talent map:** top candidate locations in shortlist
+- **Recruiter copilot:** asks ranking-related questions
 
-To learn more about Next.js, take a look at the following resources:
+## Local Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd /Users/raagavigopinathan/Downloads/AI\ Powedered\ Talent\ Scout/talent-scout-agent
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open `http://localhost:3000`.
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Create `.env.local`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=mixtral-8x7b-32768
+```
+
+If `GROQ_API_KEY` is not set, the app uses deterministic fallback logic for parsing and interest scoring.
+
+## API Contracts
+
+### POST `/api/orchestrate`
+
+Request:
+
+```json
+{
+  "jd": "Machine Learning Engineer with Python, NLP, LLMs. 3+ years. Bangalore/Remote.",
+  "topK": 20,
+  "candidates": [
+	{
+	  "name": "Optional custom candidate",
+	  "skills": ["Python", "NLP"],
+	  "experience": 4
+	}
+  ]
+}
+```
+
+Response (trimmed):
+
+```json
+{
+  "parsedJD": {
+	"role": "ML Engineer",
+	"skills": ["Python", "NLP", "Llm"],
+	"minExperience": 3,
+	"location": "Bangalore",
+	"rawText": "..."
+  },
+  "candidates": [
+	{
+	  "rank": 1,
+	  "name": "Rahul Sharma",
+	  "matchScore": 91,
+	  "interestScore": 82,
+	  "finalScore": 87,
+	  "outreachMessage": "Hi Rahul..."
+	}
+  ],
+  "talentMap": [{ "location": "Bangalore", "count": 8 }],
+  "trace": [{ "step": "Parsing JD", "ms": 120 }]
+}
+```
+
+## Scoring Logic
+
+- `matchScore` combines text similarity + skill overlap + experience fit + location fit.
+- `interestScore` comes from Groq (if available) or heuristic fallback.
+- `finalScore = 0.6 * matchScore + 0.4 * interestScore`.
+
+## Demo Script (3-5 mins)
+
+1. Paste JD on home page and run pipeline.
+2. Show processing trace cards.
+3. Walk through ranking table.
+4. Open top candidate details (education, roles, certifications, explainability).
+5. Ask Recruiter Copilot: "Why is top candidate ranked #1?"
+6. Highlight outreach message and talent map.
+
+## Future Work
+
+- LinkedIn and ATS integrations
+- Email automation with approval loop
+- Sentiment prediction from recruiter responses
+- Deeper vector search with Pinecone/pgvector
