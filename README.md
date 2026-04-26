@@ -83,19 +83,6 @@ Skill cloud, experience histogram, role distribution, location bars, skill categ
 
 ---
 
-## Demo Script (3–5 min)
-
-1. Paste a Job Description on the Scout page and click **Find Candidates**
-2. Watch the 6-step pipeline trace cards complete with timing
-3. Walk through the ranked table — animated score bars, gold/silver/bronze badges, risk chips
-4. Click the top candidate — explore Education, Work History, Certifications
-5. Open the **Conversation** tab — see the full recruiter↔candidate outreach dialogue
-6. Open the **Analytics** tab — radar chart across 5 dimensions
-7. Ask the **Recruiter Copilot**: "Why is the top candidate ranked #1?"
-8. Point out the personalized outreach message and the Talent Map
-
----
-
 ## Local Setup
 
 **Prerequisites:** Node.js 20, a Groq API key (free at [console.groq.com](https://console.groq.com))
