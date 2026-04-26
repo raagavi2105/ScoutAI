@@ -46,6 +46,42 @@ Recruiters can add candidates to the talent pool by pasting resume text. Groq LL
 
 ---
 
+## Run Locally
+
+**Prerequisites:** Node.js 20, a Groq API key (free at [console.groq.com](https://console.groq.com))
+
+```bash
+git clone https://github.com/raagavi2105/ScoutAI.git
+cd ScoutAI/talent-scout-agent
+npm install
+```
+
+Create `.env.local`:
+
+```bash
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=llama-3.1-8b-instant
+
+# Optional: separate keys per agent to split rate limits
+GROQ_API_KEY_PARSER=
+GROQ_API_KEY_COPILOT=
+GROQ_API_KEY_CHATBOT=
+```
+
+```bash
+# Standard (if Node is in PATH)
+npm run dev
+
+# macOS with nvm (if node not in system PATH)
+export PATH="$HOME/.nvm/versions/node/v20.20.2/bin:$PATH"
+node node_modules/.bin/next dev --webpack --port 3000
+```
+
+Open [http://localhost:3000](http://localhost:3000)
+
+> The app works without a Groq key — all agents fall back to deterministic heuristics.
+
+
 ## Application Screenshots
 
 **Home Page**
@@ -85,41 +121,6 @@ Recruiters can add candidates to the talent pool by pasting resume text. Groq LL
 ---
 
 ---
-
-## Run Locally
-
-**Prerequisites:** Node.js 20, a Groq API key (free at [console.groq.com](https://console.groq.com))
-
-```bash
-git clone https://github.com/raagavi2105/ScoutAI.git
-cd ScoutAI/talent-scout-agent
-npm install
-```
-
-Create `.env.local`:
-
-```bash
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama-3.1-8b-instant
-
-# Optional: separate keys per agent to split rate limits
-GROQ_API_KEY_PARSER=
-GROQ_API_KEY_COPILOT=
-GROQ_API_KEY_CHATBOT=
-```
-
-```bash
-# Standard (if Node is in PATH)
-npm run dev
-
-# macOS with nvm (if node not in system PATH)
-export PATH="$HOME/.nvm/versions/node/v20.20.2/bin:$PATH"
-node node_modules/.bin/next dev --webpack --port 3000
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-> The app works without a Groq key — all agents fall back to deterministic heuristics.
 
 ## Tech Stack
 
